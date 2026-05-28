@@ -1,6 +1,6 @@
 # Plan de Pruebas - NextCRM Invoice Management
 
-## Resumen Ejecutivo
+## Resumen
 
 Este documento detalla la estrategia de pruebas unitarias e integración para tres funcionalidades críticas del módulo de facturas (invoices) en NextCRM:
 
