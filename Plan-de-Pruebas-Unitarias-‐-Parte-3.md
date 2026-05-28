@@ -207,7 +207,7 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 | duplicateInvoice() | 7 | >90% (lectura, creación, auditoría) |
 | cancelInvoice() | 7 | >90% (validaciones, transición, auditoría) |
 | sendInvoiceEmail() | 15 | >92% (permisos, rendering, API, auditoría) |
-| **TOTAL** | **40+** | **>90%** |
+| **TOTAL** | **40** | **>90%** |
 
 ---
 
