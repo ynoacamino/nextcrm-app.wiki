@@ -7,7 +7,7 @@
 | Juanca | Plan de pruebas unitarias - Parte 1 |
 | Leonardo.A | Plan de pruebas unitarias - Parte 2 |
 | Sebastian Zúñiga | Plan de pruebas unitarias - Parte 3 |
-| UKMjuandi | Plan de pruebas unitarias - Parte 4 |
+| Juan Gutierrez | Plan de pruebas unitarias - Parte 4 |
 | bmth | Plan de pruebas unitarias - Parte 5 |
 | YoelCL | GitHub Project, Wiki, Kanban y organización del repositorio |
 
