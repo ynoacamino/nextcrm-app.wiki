@@ -10,7 +10,7 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 1️⃣ FUNCIONALIDAD: Sistema de Pagos (`addPayment`)
+## 1. FUNCIONALIDAD: Sistema de Pagos (`addPayment`)
 
 ### 1.1 Descripción Funcional
 - **Propósito**: Registrar pagos contra una factura emitida
@@ -66,7 +66,7 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 2️⃣ FUNCIONALIDAD: Duplicación & Cancelación
+## 2. FUNCIONALIDAD: Duplicación & Cancelación
 
 ### 2.1 Duplicación (`duplicateInvoice`)
 
@@ -113,7 +113,7 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 3️⃣ FUNCIONALIDAD: Envío por Email (`sendInvoiceEmail`)
+## 3. FUNCIONALIDAD: Envío por Email (`sendInvoiceEmail`)
 
 ### 3.1 Descripción Funcional
 - **Propósito**: Enviar factura por email usando Resend con plantilla React Email
@@ -171,7 +171,7 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 4️⃣ COBERTURA DE PRUEBAS INTEGRADAS
+## 4. COBERTURA DE PRUEBAS INTEGRADAS
 
 ### 4.1 Flujo End-to-End: Factura Completa
 
@@ -197,7 +197,7 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 5️⃣ MÉTRICAS DE COBERTURA
+## 5. MÉTRICAS DE COBERTURA
 
 ### Unit Tests Mínimos Requeridos
 
@@ -211,7 +211,7 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 6️⃣ ARQUITECTURA DE PRUEBAS
+## 6. ARQUITECTURA DE PRUEBAS
 
 ### 6.1 Estructura de Directorios
 
@@ -222,16 +222,16 @@ actions/invoices/
 ├── cancel-invoice.ts
 ├── send-invoice-email.ts
 └── __tests__/
-    ├── add-payment.test.ts          ← NUEVO
-    ├── cancel-invoice.test.ts       ← NUEVO
-    ├── duplicate-invoice.test.ts    ← EXISTENTE (mejorado)
-    ├── send-invoice-email.test.ts   ← NUEVO
+    ├── add-payment.test.ts
+    ├── cancel-invoice.test.ts
+    ├── duplicate-invoice.test.ts
+    ├── send-invoice-email.test.ts
     └── fixtures.ts                  ← Datos compartidos
 
 __tests__/
 └── invoices/
-    ├── lifecycle.test.ts            ← Integración (existente)
-    └── payment-workflow.test.ts     ← Integración (NUEVO)
+    ├── lifecycle.test.ts            ← Integración
+    └── payment-workflow.test.ts     ← Integración
 ```
 
 ### 6.2 Convenciones
@@ -251,7 +251,7 @@ __tests__/
 
 ---
 
-## 7️⃣ EJECUCIÓN DE PRUEBAS
+## 7. EJECUCIÓN DE PRUEBAS
 
 ### 7.1 Comandos
 
@@ -274,28 +274,16 @@ pnpm test --watch --testPathPattern="invoices"
 
 ### 7.2 Criterios de Aceptación
 
-- ✅ Todos los tests pasan
-- ✅ Cobertura >90% en las 4 funciones
-- ✅ No hay warnings en linter
-- ✅ Serialización Decimal correcta
-- ✅ Transacciones atómicas verificadas
-- ✅ Auditoría completa en todos los casos
+- Todos los tests pasan
+- Cobertura >90% en las 4 funciones
+- No hay warnings en linter
+- Serialización Decimal correcta
+- Transacciones atómicas verificadas
+- Auditoría completa en todos los casos
 
 ---
 
-## 8️⃣ RIESGOS Y MITIGACIONES
-
-| Riesgo | Probabilidad | Impacto | Mitigación |
-|---|---|---|---|
-| Decimal.js serialization falla | Media | Alto | Mock serializeDecimals, verificar cada retorno |
-| Resend API timeout | Baja | Medio | Mock Resend, timeout en test config |
-| S3 stream errors | Baja | Medio | Mock getInvoicePdfStream, test chunk handling |
-| Transaction isolation issues | Media | Alto | Usar transacciones reales en BD test |
-| Permission edge cases | Media | Medio | Matriz de permisos exhaustiva |
-
----
-
-## 9️⃣ TIMELINE ESTIMADO
+## 8. TIMELINE ESTIMADO
 
 | Fase | Actividades | Duración |
 |---|---|---|
@@ -309,7 +297,7 @@ pnpm test --watch --testPathPattern="invoices"
 
 ---
 
-## 🔟 REFERENCIAS
+## 9. REFERENCIAS
 
 - Archivo de definiciones de tipos: `types/invoice.ts`
 - Acciones actuales: `actions/invoices/*.ts`
