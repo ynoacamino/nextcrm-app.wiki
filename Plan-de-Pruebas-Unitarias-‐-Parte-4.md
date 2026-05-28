@@ -1,4 +1,4 @@
-# Resumen Ejecutivo - Plan de Pruebas Unitarias
+# Plan de Pruebas Unitarias
 ## NextCRM - Módulos de Facturación
 
 ---
