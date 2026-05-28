@@ -171,33 +171,8 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 4. COBERTURA DE PRUEBAS INTEGRADAS
 
-### 4.1 Flujo End-to-End: Factura Completa
-
-```
-1. Crear factura en DRAFT
-2. Emitir (DRAFT → ISSUED)
-3. Enviar por email (ISSUED → SENT)
-4. Recibir pago parcial (SENT → PARTIALLY_PAID)
-5. Recibir pago final (PARTIALLY_PAID → PAID)
-6. Crear factura duplicada
-7. Cancelar duplicada (DRAFT → CANCELLED)
-```
-
-**Expected**: Todas las transiciones y auditorías registradas correctamente.
-
-### 4.2 Flujo de Error: Validaciones en Cascada
-
-```
-1. Intento sin autenticación → Error
-2. Intento de usuario no autorizado → Forbidden
-3. Intento en estado inválido → Cannot perform action
-```
-
----
-
-## 5. MÉTRICAS DE COBERTURA
+## 4. MÉTRICAS DE COBERTURA
 
 ### Unit Tests Mínimos Requeridos
 
@@ -211,9 +186,9 @@ Este documento detalla la estrategia de pruebas unitarias e integración para tr
 
 ---
 
-## 6. ARQUITECTURA DE PRUEBAS
+## 5. ARQUITECTURA DE PRUEBAS
 
-### 6.1 Estructura de Directorios
+### 5.1 Estructura de Directorios
 
 ```
 actions/invoices/
@@ -228,13 +203,9 @@ actions/invoices/
     ├── send-invoice-email.test.ts
     └── fixtures.ts                  ← Datos compartidos
 
-__tests__/
-└── invoices/
-    ├── lifecycle.test.ts            ← Integración
-    └── payment-workflow.test.ts     ← Integración
 ```
 
-### 6.2 Convenciones
+### 5.2 Convenciones
 
 - **Nombres**: `{function}.test.ts` en `__tests__/` o `__tests__/` paralelo
 - **Setup/Teardown**: Limpiar BD después de cada test
@@ -242,7 +213,7 @@ __tests__/
 - **Fixtures**: Invoices, payments, users en `fixtures.ts`
 - **Assertions**: Zod validation, Decimal serialization, activity logs
 
-### 6.3 Stack de Testing
+### 5.3 Stack de Testing
 
 - **Framework**: Jest
 - **Language**: TypeScript
@@ -251,9 +222,9 @@ __tests__/
 
 ---
 
-## 7. EJECUCIÓN DE PRUEBAS
+## 6. EJECUCIÓN DE PRUEBAS
 
-### 7.1 Comandos
+### 6.1 Comandos
 
 ```bash
 # Todas las pruebas de facturas
@@ -272,7 +243,7 @@ pnpm test --coverage --testPathPattern="invoices"
 pnpm test --watch --testPathPattern="invoices"
 ```
 
-### 7.2 Criterios de Aceptación
+### 6.2 Criterios de Aceptación
 
 - Todos los tests pasan
 - Cobertura >90% en las 4 funciones
@@ -283,7 +254,7 @@ pnpm test --watch --testPathPattern="invoices"
 
 ---
 
-## 8. TIMELINE ESTIMADO
+## 7. TIMELINE ESTIMADO
 
 | Fase | Actividades | Duración |
 |---|---|---|
@@ -291,17 +262,15 @@ pnpm test --watch --testPathPattern="invoices"
 | **Payments Tests** | P1-P11 implementación | 45 min |
 | **Dup/Cancel Tests** | D1-D7, C1-C7 implementación | 40 min |
 | **Email Tests** | E1-E15 implementación | 50 min |
-| **Integration Tests** | Flujos E2E | 30 min |
-| **Validation & Polish** | Coverage, linting, docs | 25 min |
-| **TOTAL** | | **3.5 horas** |
+| **Validation & Polish** | Coverage, linting, docs | 15 min |
+| **TOTAL** | | **3 horas** |
 
 ---
 
-## 9. REFERENCIAS
+## 8. REFERENCIAS
 
 - Archivo de definiciones de tipos: `types/invoice.ts`
 - Acciones actuales: `actions/invoices/*.ts`
-- Tests existentes: `__tests__/invoices/lifecycle.test.ts`
 - Permisos: `lib/invoices/permissions.ts`
 - Serialización: `lib/serialize-decimals.ts`
 
