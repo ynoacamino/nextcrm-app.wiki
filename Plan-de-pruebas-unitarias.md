@@ -73,13 +73,7 @@ Se aplicarán pruebas unitarias sobre cada componente de manera aislada, utiliza
 
 Para components UI se utiliza **React Testing Library** para pruebas de renderizado, eventos y estado.
 
-### 4.2 Tipos de pruebas a ejecutar
-
-- **Unit tests** — funciones y métodos individuales
-- **Snapshot tests** — validación de estructura de componentes
-- **Logic tests** — lógica de paginación, cursor, condiciones
-
-### 4.3 Conceptos clave del módulo
+### 4.2 Conceptos clave del módulo
 
 | Concepto | Descripción |
 |----------|-------------|
@@ -91,7 +85,7 @@ Para components UI se utiliza **React Testing Library** para pruebas de renderiz
 | Activity statuses | `scheduled`, `completed`, `cancelled` |
 | Metadata JSONB | Almacena datos específicos del tipo (ej: `subject` para emails) |
 
-### 4.4 Dependencias simuladas (mocks)
+### 4.3 Dependencias simuladas (mocks)
 
 ```
 - @/lib/prisma          → prismadb (mocked)
