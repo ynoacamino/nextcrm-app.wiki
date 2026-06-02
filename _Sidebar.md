@@ -2,14 +2,6 @@
 
 - [[Home]]
 - [[Plan de pruebas unitarias]]
-- [[Alcance de las pruebas]]
-- [[Módulos seleccionados]]
-- [[Herramientas y entorno de pruebas]]
-- [[Estrategia de pruebas unitarias]]
-- [[Casos de prueba propuestos]]
-- [[Criterios de entrada y salida]]
-- [[Responsables y cronograma]]
-- [[Evidencias del Hito 1]]
 
 ## Enlaces del proyecto
 
