@@ -1,212 +1,318 @@
-# Plan de Pruebas de Integración — Módulo CRM Activities
+# Plan de Pruebas de Integración — NextCRM (Módulo CRM)
 
-## 1. Introducción
-El presente documento define la planificación de las pruebas de integración para el módulo CRM Activities de la aplicación NextCRM. Este módulo permite gestionar actividades comerciales y de seguimiento, incluyendo notas, llamadas, reuniones y correos electrónicos, asociadas a las principales entidades del CRM: Accounts, Contacts, Leads, Opportunities y Contracts.
+**Equipo:** Pseudoxyops perpulchra
 
-A diferencia de las pruebas unitarias, las pruebas de integración tienen como finalidad validar la correcta interacción entre los distintos componentes del sistema, verificando que la comunicación entre la interfaz de usuario, las acciones del servidor, la capa de acceso a datos y los mecanismos de actualización de información funcionen de manera conjunta y consistente.
+**Proyecto:** NextCRM · CRM open-source sobre Next.js 16 / React 19 / TypeScript / Prisma 7 / PostgreSQL
 
----
+**Alcance de este documento:** exclusivamente pruebas de integración del CRM básico del fork. Las pruebas verifican la correcta interacción entre componentes, Server Actions, Prisma ORM, PostgreSQL, autenticación y módulos transversales del CRM.
 
-# 2. Objetivos
+# Tabla de contenidos
 
-## Objetivo General
-Validar la correcta integración entre los componentes del módulo CRM Activities, garantizando que los flujos de negocio funcionen adecuadamente desde la interfaz de usuario hasta la persistencia de datos y la actualización de las vistas asociadas.
+1. Introducción
+   1.1 Alcance
+   1.2 Referencias
+   1.3 Glosario
+2. Contexto de las pruebas
+   2.1 Proyecto y subprocesos de prueba
+   2.2 Elementos de prueba
+   2.3 Alcance de la prueba
+   2.4 Suposiciones y restricciones
+   2.5 Partes interesadas
+3. Comunicación de las pruebas
+4. Registro de riesgos
+5. Estrategia de prueba
+   5.1 Subprocesos de prueba
+   5.2 Entregables de prueba
+   5.3 Técnicas de diseño de prueba
+   5.4 Criterios de finalización
+   5.5 Métricas
+   5.6 Requisitos del entorno de pruebas
+   5.6.1 Ambiente de pruebas
+   5.6.2 Herramientas de pruebas
+   5.7 Re-testing y regresión
+   5.8 Criterios de suspensión y reanudación
+6. Actividades y estimaciones de prueba
+7. Personal
+   7.1 Roles y responsabilidades (RACI)
+   7.2 Necesidades de contratación
+   7.3 Necesidades de entrenamiento
+8. Cronograma
 
-## Objetivos Específicos
-- Verificar la integración entre los componentes de interfaz y los Server Actions.
-- Validar la persistencia correcta de actividades y enlaces en la base de datos.
-- Comprobar la actualización de información mediante revalidatePath.
-- Verificar el correcto funcionamiento de los flujos CRUD completos.
-- Validar la integración de la paginación basada en cursor compuesto.
-- Garantizar la consistencia de datos entre las entidades relacionadas.
-- Detectar errores de comunicación entre módulos antes de la ejecución de pruebas E2E.
+# 1. Introducción
 
----
+## 1.1 Alcance
 
-# 3. Alcance
+Este plan proporciona el marco para planificar, gestionar y ejecutar las pruebas de integración del CRM básico de NextCRM. El objetivo es verificar la correcta interacción entre componentes de interfaz, Server Actions, Prisma, PostgreSQL, autenticación, autorización y módulos transversales.
 
-## 3.1 Componentes incluidos
+## 1.2 Referencias
 
-### Interfaz de Usuario
-- ActivitiesView.tsx
-- ActivityForm.tsx
-- ActivityEntry.tsx
+- ISO/IEC/IEEE 29119 — Software Testing.
+- Repositorio bajo prueba (fork): ynoacamino/nextcrm-app.
+- Repositorio original (upstream): pdovhomilja/nextcrm-app.
+- README.md, CHANGELOG.md y AGENTS.md.
+- Código fuente del CRM: actions/, app/, components/, hooks/, store/, lib/.
+- prisma/schema.prisma.
 
-### Server Actions
-- getActivitiesByEntity.ts
-- createActivity.ts
-- updateActivity.ts
-- deleteActivity.ts
+## 1.3 Glosario
 
-### Wrappers por Entidad
-- Accounts ActivitiesSection
-- Contacts ActivitiesSection
-- Leads ActivitiesSection
-- Opportunities ActivitiesSection
-- Contracts ActivitiesSection
+- CRM: Customer Relationship Management.
+- Prueba de integración: prueba que valida la interacción entre múltiples módulos.
+- Prisma: ORM utilizado para persistencia.
+- PostgreSQL: base de datos utilizada por el sistema.
+- Server Action: función del lado servidor utilizada para mutaciones.
+- CI/CD: Continuous Integration / Continuous Delivery.
+- RACI: Responsible, Accountable, Consulted, Informed.
 
-### Persistencia de Datos
-- crm_Activities
-- crm_ActivityLinks
-- Prisma ORM
+# 2. Contexto de las pruebas
 
-### Infraestructura
-- revalidatePath
-- Sistema de autorización
-- Gestión de sesiones
+## 2.1 Proyecto y subprocesos de prueba
 
-## 3.2 Fuera del Alcance
-- Pruebas unitarias individuales.
-- Pruebas de rendimiento y carga.
-- Pruebas de seguridad.
-- Pruebas de usabilidad.
-- Pruebas End-to-End completas.
-- Validación visual de la interfaz.
+Las pruebas cubrirán:
 
----
+- Accounts ↔ Contacts
+- Leads ↔ Accounts
+- Leads ↔ Contacts
+- Leads ↔ Opportunities
+- Opportunities ↔ Contracts
+- Activities ↔ Entidades CRM
+- Auditoría ↔ Operaciones CRUD
+- Control de acceso ↔ Server Actions
 
-# 4. Estrategia de Pruebas
+## 2.2 Elementos de prueba
 
-## 4.1 Enfoque
-Se utilizará una estrategia de integración incremental orientada a flujos de negocio.
+- Componentes React integrados.
+- Formularios.
+- Server Actions.
+- Prisma ORM.
+- PostgreSQL.
+- Better Auth.
+- Actividades.
+- Historial de auditoría.
+- Borrado lógico.
 
-Cada prueba verificará la interacción real entre múltiples componentes, reduciendo el uso de mocks únicamente a servicios externos que no formen parte del módulo bajo evaluación.
+## 2.3 Alcance de la prueba
 
-## 4.2 Flujo General de Integración
+### Incluido
 
-```text
-ActivityForm
-     ↓
-Server Action
-     ↓
-Prisma ORM
-     ↓
-crm_Activities
-     ↓
-crm_ActivityLinks
-     ↓
-revalidatePath
-     ↓
-ActivitiesView
-```
+- Integración UI → Server Actions → Prisma → PostgreSQL.
+- Integración de entidades CRM.
+- Integración de autenticación y autorización.
+- Integración de auditoría.
+- Integración de soft delete.
 
----
+### Excluido
 
-# 5. Organización y Roles
+- Pruebas unitarias.
+- Pruebas E2E completas.
+- Pruebas de rendimiento.
+- Pentesting.
+- IA, MCP, Inngest, Embeddings.
+- Targets y Productos.
 
-## 5.1 Equipo de Trabajo
+## 2.4 Suposiciones y restricciones
+
+### Suposiciones
+
+- PostgreSQL disponible.
+- Migraciones aplicadas.
+- Datos de prueba disponibles.
+
+### Restricciones
+
+- Entorno controlado.
+- Sin servicios productivos.
+- Base de datos dedicada para pruebas.
+
+## 2.5 Partes interesadas
+
+| Rol | Responsabilidades |
+|------|------|
+| Test Lead | Dirección del proceso |
+| Test Analyst | Diseño y ejecución |
+| Test Architect | Estrategia de integración |
+| Test Automation | Automatización y soporte |
+
+# 3. Comunicación de las pruebas
+
+Objetivo: asegurar seguimiento de defectos, estado de ejecución y cobertura de flujos.
+
+| Punto | Propósito | Frecuencia |
+|---------|---------|---------|
+| Reunión inicial | Presentar estrategia | Inicio |
+| Stand-up | Seguimiento | Diario |
+| Revisión de defectos | Seguimiento de incidencias | Diario |
+| Revisión de avances | Estado general | Semanal |
+| Retrospectiva | Mejora continua | Fin de ciclo |
+
+# 4. Registro de riesgos
+
+| N° | Riesgo | Prob. | Impacto | Severidad |
+|----|---------|--------|---------|-----------|
+| 1 | Inconsistencia Prisma/PostgreSQL | 3 | 5 | 15 |
+| 2 | Migraciones incorrectas | 3 | 5 | 15 |
+| 3 | Datos de prueba insuficientes | 4 | 3 | 12 |
+| 4 | Dependencias entre módulos no documentadas | 4 | 4 | 16 |
+| 5 | Problemas de autenticación | 3 | 4 | 12 |
+
+# 5. Estrategia de prueba
+
+## 5.1 Subprocesos de prueba
+
+### Accounts ↔ Contacts
+
+- Crear cuenta.
+- Asociar contacto.
+- Consultar relación.
+
+### Leads ↔ Accounts/Contacts/Opportunities
+
+- Registrar lead.
+- Convertir lead.
+- Verificar persistencia.
+
+### Opportunities ↔ Contracts
+
+- Crear oportunidad.
+- Crear contrato.
+- Verificar integridad referencial.
+
+### Activities
+
+- Registrar actividad.
+- Asociarla a múltiples entidades.
+- Consultarla desde módulos relacionados.
+
+### Auditoría
+
+- Registrar cambios.
+- Consultar historial.
+
+### Soft Delete
+
+- Marcar deletedAt.
+- Validar exclusión de consultas.
+
+## 5.2 Entregables de prueba
+
+- Plan de Pruebas de Integración.
+- Casos de prueba.
+- Evidencias.
+- Registro de defectos.
+- Matriz de trazabilidad.
+- Informe final.
+
+## 5.3 Técnicas de diseño de prueba
+
+- Integración incremental.
+- Integración vertical.
+- Casos de uso.
+- Transición de estados.
+- Tablas de decisión.
+- Validación de interfaces.
+
+## 5.4 Criterios de finalización
+
+- 100% de flujos críticos ejecutados.
+- Defectos críticos cerrados.
+- Sin bloqueantes abiertos.
+- Informe final aprobado.
+
+## 5.5 Métricas
+
+- Pruebas ejecutadas.
+- Pruebas aprobadas.
+- Defectos encontrados.
+- Defectos corregidos.
+- Tasa de éxito.
+- Cobertura de flujos.
+
+## 5.6 Requisitos del entorno de pruebas
+
+### 5.6.1 Ambiente de pruebas
+
+| Componente | Detalle |
+|------------|----------|
+| Runtime | Node.js |
+| Framework | Next.js 16 |
+| ORM | Prisma 7 |
+| Base de datos | PostgreSQL |
+| CI | GitHub Actions |
+
+### 5.6.2 Herramientas de pruebas
+
+| Herramienta | Función |
+|------------|----------|
+| Jest | Ejecución de pruebas |
+| Playwright | Soporte de flujos |
+| Prisma | Persistencia |
+| PostgreSQL | Base de datos |
+| GitHub Actions | CI/CD |
+
+## 5.7 Re-testing y regresión
+
+Todo defecto corregido será reejecutado dentro del flujo afectado. Se realizará regresión sobre los procesos críticos del CRM.
+
+## 5.8 Criterios de suspensión y reanudación
+
+### 5.8.1 Criterios de suspensión
+
+- Base de datos no disponible.
+- Migraciones corruptas.
+- Fallos críticos de autenticación.
+- Entorno inestable.
+
+### 5.8.2 Criterios de reanudación
+
+- Entorno restaurado.
+- Defectos críticos corregidos.
+- Validación del Test Architect.
+- Aprobación del Test Lead.
+
+# 6. Actividades y estimaciones de prueba
+
+A1. Definición de estrategia de integración.
+
+A2. Diseño de casos.
+
+A3. Configuración de entorno.
+
+A4. Primer ciclo.
+
+A5. Segundo ciclo.
+
+A6. Regresión.
+
+A7. Informe final.
+
+# 7. Personal
+
+## 7.1 Roles y responsabilidades (RACI)
 
 | Integrante | Rol |
-|------------|------|
-| @Larcem | Coordinación y pruebas de integración backend |
-| @S-kkipie | Integración de componentes UI |
-| @SebasZ03 | Integración de ActivityEntry |
-| @UJKMjuandi | Integración de wrappers ActivitiesSection |
-| @YoelLeon | Integración de wrappers ActivitiesSection |
-| @ynoacamino | Revisión y validación |
+|------------|-----|
+| @S-kkipie | Test Lead |
+| @ynoacamino | Test Architect |
+| @Larcem | Test Analyst |
+| @SebasZ03 | Test Analyst |
+| @UJKMjuandi | Test Automation |
+| @YoelLeon | Test Automation |
 
----
+## 7.2 Necesidades de contratación
 
-# 6. Recursos y Herramientas
+No se identifican necesidades adicionales de contratación.
 
-| Herramienta | Propósito |
-|------------|-----------|
-| Jest | Ejecución de pruebas |
-| React Testing Library | Interacción con componentes React |
-| Prisma | Persistencia de datos |
-| TypeScript | Desarrollo y validación |
-| Next.js | Framework de ejecución |
-| GitHub | Gestión de código fuente |
+## 7.3 Necesidades de entrenamiento
 
----
+Capacitación en Prisma, PostgreSQL, Playwright, integración de Server Actions y gestión de entornos de pruebas.
 
-# 7. Ambiente de Pruebas
+# 8. Cronograma
 
-| Recurso | Configuración |
-|----------|---------------|
-| Sistema Operativo | Windows 11 |
-| Framework | Next.js |
-| Base de Datos | PostgreSQL mediante Prisma |
-| Entorno | Desarrollo / Testing |
-| Navegador | Google Chrome |
-| Node.js | Versión definida por el proyecto |
-
----
-
-# 8. Criterios de Inicio
-- Todos los componentes estén implementados.
-- Los Server Actions funcionen correctamente.
-- La base de datos esté configurada.
-- Las migraciones hayan sido ejecutadas.
-- El sistema compile sin errores.
-- Existan datos mínimos para realizar pruebas.
-
-# 9. Criterios de Finalización
-- Todos los casos de integración hayan sido ejecutados.
-- No existan defectos críticos abiertos.
-- Los flujos CRUD funcionen correctamente.
-- La información se actualice correctamente en las vistas.
-- Los resultados se encuentren documentados.
-
----
-
-# 10. Casos de Prueba de Integración
-
-| ID | Caso de Prueba | Resultado Esperado |
-|----|---------------|-------------------|
-| IT-01 | Crear actividad desde ActivityForm | Actividad registrada y visible en ActivitiesView |
-| IT-02 | Crear actividad vinculada a una entidad | Link almacenado correctamente en crm_ActivityLinks |
-| IT-03 | Crear actividad con múltiples entidades vinculadas | Todos los enlaces son registrados correctamente |
-| IT-04 | Crear actividad tipo email con metadata | Metadata almacenada correctamente |
-| IT-05 | Revalidación posterior a creación | Las vistas afectadas muestran la nueva actividad |
-| IT-06 | Editar título de actividad | Cambio reflejado en ActivitiesView |
-| IT-07 | Cambiar estado de actividad | Estado actualizado correctamente |
-| IT-08 | Reemplazar entidades vinculadas | Links antiguos eliminados y nuevos creados |
-| IT-09 | Revalidación después de actualización | Todas las vistas afectadas muestran los cambios |
-| IT-10 | Eliminar actividad desde ActivityEntry | Registro marcado como eliminado |
-| IT-11 | Revalidación tras eliminación | Actividad deja de mostrarse en el feed |
-| IT-12 | Eliminación de actividad con múltiples links | Todas las entidades afectadas son actualizadas |
-| IT-13 | Cargar segunda página mediante cursor | Registros adicionales recuperados correctamente |
-| IT-14 | Navegar múltiples páginas consecutivas | Sin registros duplicados ni omitidos |
-| IT-15 | Llegar a la última página | nextCursor igual a null |
-| IT-16 | Crear → Editar → Eliminar actividad | Todo el ciclo funciona correctamente |
-| IT-17 | Crear actividad y visualizarla desde ActivitiesSection | Información visible en la entidad correspondiente |
-| IT-18 | Modificar actividad vinculada a múltiples entidades | Todas las entidades muestran la información actualizada |
-
----
-
-# 11. Riesgos
-
-| Riesgo | Impacto | Probabilidad | Mitigación |
-|----------|----------|--------------|-------------|
-| Errores de sincronización entre UI y backend | Alto | Media | Validar flujos completos |
-| Problemas en revalidatePath | Alto | Media | Verificar actualización de vistas |
-| Inconsistencia de links N:M | Alto | Media | Validar registros en crm_ActivityLinks |
-| Cambios en esquema Prisma | Medio | Baja | Mantener migraciones actualizadas |
-| Datos de prueba insuficientes | Medio | Baja | Preparar dataset mínimo controlado |
-
----
-
-# 12. Cronograma
-
-| Actividad | Fecha | Responsable |
-|------------|---------|-------------|
-| Elaboración del plan | 02/06/2026 | @Larcem |
-| Preparación del entorno | 03/06/2026 | Todos |
-| Ejecución de pruebas CRUD | 04/06/2026 | @Larcem |
-| Ejecución de pruebas UI | 04/06/2026 | @S-kkipie y @SebasZ03 |
-| Pruebas de wrappers | 05/06/2026 | @UJKMjuandi y @YoelLeon |
-| Consolidación de resultados | 05/06/2026 | Todos |
-| Elaboración de informe final | 06/06/2026 | @Larcem |
-
----
-
-# 13. Entregables
-
-| Entregable | Responsable |
-|------------|-------------|
-| Plan de Pruebas de Integración | @Larcem |
-| Evidencias de ejecución | Todos |
-| Registro de defectos encontrados | Todos |
-| Informe de resultados | @Larcem |
-| Validación final del módulo | Equipo completo |
+| Fase | Actividad | Inicio | Fin | Responsable |
+|------|-----------|---------|-----|-------------|
+| 1 | A1. Estrategia | Por definir | Por definir | Test Architect |
+| 2 | A2. Casos de prueba | Por definir | Por definir | Test Analyst |
+| 3 | A3. Entorno | Por definir | Por definir | Test Architect |
+| 4 | A4. Primer ciclo | Por definir | Por definir | Test Analyst |
+| 5 | A5. Segundo ciclo | Por definir | Por definir | Test Analyst |
+| 6 | A6. Regresión | Por definir | Por definir | Test Lead |
+| 7 | A7. Informe final | Por definir | Por definir | Test Lead |
