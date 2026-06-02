@@ -1,4 +1,3 @@
-```markdown
 # Wiki del Trabajo Final
 
 ## Navegación
@@ -20,4 +19,3 @@
 - [Fork del grupo](https://github.com/ynoacamino/nextcrm-app)
 - [GitHub Project](https://github.com/users/ynoacamino/projects/2)
 - [GitHub Pages](https://ynoacamino.github.io/nextcrm-app/)
-```
