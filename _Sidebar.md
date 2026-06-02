@@ -1,33 +1,23 @@
-## Tabla de contenidos
+```markdown
+# Wiki del Trabajo Final
 
-- [[1. Introducción|Plan-de-Pruebas-Unitarias#1-introducción]]
-  - [[1.1. Alcance|Plan-de-Pruebas-Unitarias#11-alcance]]
-  - [[1.2. Referencias|Plan-de-Pruebas-Unitarias#12-referencias]]
-  - [[1.3. Glosario|Plan-de-Pruebas-Unitarias#13-glosario]]
-- [[2. Contexto de las pruebas|Plan-de-Pruebas-Unitarias#2-contexto-de-las-pruebas]]
-  - [[2.1. Proyecto y subprocesos de prueba|Plan-de-Pruebas-Unitarias#21-proyecto-y-subprocesos-de-prueba]]
-  - [[2.2. Elementos de prueba|Plan-de-Pruebas-Unitarias#22-elementos-de-prueba]]
-  - [[2.3. Alcance de la prueba|Plan-de-Pruebas-Unitarias#23-alcance-de-la-prueba]]
-  - [[2.4. Suposiciones y restricciones|Plan-de-Pruebas-Unitarias#24-suposiciones-y-restricciones]]
-  - [[2.5. Partes interesadas|Plan-de-Pruebas-Unitarias#25-partes-interesadas]]
-- [[3. Comunicación de las pruebas|Plan-de-Pruebas-Unitarias#3-comunicación-de-las-pruebas]]
-- [[4. Registro de riesgos|Plan-de-Pruebas-Unitarias#4-registro-de-riesgos]]
-- [[5. Estrategia de prueba|Plan-de-Pruebas-Unitarias#5-estrategia-de-prueba]]
-  - [[5.1. Subprocesos de prueba|Plan-de-Pruebas-Unitarias#51-subprocesos-de-prueba]]
-  - [[5.2. Entregables de prueba|Plan-de-Pruebas-Unitarias#52-entregables-de-prueba]]
-  - [[5.3. Técnicas de diseño de prueba|Plan-de-Pruebas-Unitarias#53-técnicas-de-diseño-de-prueba]]
-  - [[5.4. Criterios de finalización|Plan-de-Pruebas-Unitarias#54-criterios-de-finalización]]
-  - [[5.5. Métricas|Plan-de-Pruebas-Unitarias#55-métricas]]
-  - [[5.6. Requisitos del entorno de pruebas|Plan-de-Pruebas-Unitarias#56-requisitos-del-entorno-de-pruebas]]
-    - [[5.6.1. Ambiente de pruebas|Plan-de-Pruebas-Unitarias#561-ambiente-de-pruebas]]
-    - [[5.6.2. Herramientas de pruebas|Plan-de-Pruebas-Unitarias#562-herramientas-de-pruebas]]
-  - [[5.7. Re-testing y regresión|Plan-de-Pruebas-Unitarias#57-re-testing-y-regresión]]
-  - [[5.8. Criterios de suspensión y reanudación|Plan-de-Pruebas-Unitarias#58-criterios-de-suspensión-y-reanudación]]
-    - [[5.8.1. Criterios de suspensión|Plan-de-Pruebas-Unitarias#581-criterios-de-suspensión]]
-    - [[5.8.2. Criterios de reanudación|Plan-de-Pruebas-Unitarias#582-criterios-de-reanudación]]
-- [[6. Actividades y estimaciones de prueba|Plan-de-Pruebas-Unitarias#6-actividades-y-estimaciones-de-prueba]]
-- [[7. Personal|Plan-de-Pruebas-Unitarias#7-personal]]
-  - [[7.1. Roles y responsabilidades RACI|Plan-de-Pruebas-Unitarias#71-roles-y-responsabilidades-raci]]
-  - [[7.2. Necesidades de contratación|Plan-de-Pruebas-Unitarias#72-necesidades-de-contratación]]
-  - [[7.3. Necesidades de entrenamiento|Plan-de-Pruebas-Unitarias#73-necesidades-de-entrenamiento]]
-- [[8. Cronograma|Plan-de-Pruebas-Unitarias#8-cronograma]]
+## Navegación
+
+- [[Home]]
+- [[Plan de pruebas unitarias]]
+- [[Alcance de las pruebas]]
+- [[Módulos seleccionados]]
+- [[Herramientas y entorno de pruebas]]
+- [[Estrategia de pruebas unitarias]]
+- [[Casos de prueba propuestos]]
+- [[Criterios de entrada y salida]]
+- [[Responsables y cronograma]]
+- [[Evidencias del Hito 1]]
+
+## Enlaces del proyecto
+
+- [Repositorio original](https://github.com/pdovhomilja/nextcrm-app)
+- [Fork del grupo](https://github.com/ynoacamino/nextcrm-app)
+- [GitHub Project](https://github.com/users/ynoacamino/projects/2)
+- [GitHub Pages](https://ynoacamino.github.io/nextcrm-app/)
+```
