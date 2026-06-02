@@ -1,5 +1,3 @@
-# Wiki del Trabajo Final
-
 ## Navegación
 
 - [[Home]]
