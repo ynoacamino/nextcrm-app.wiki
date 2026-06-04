@@ -101,7 +101,7 @@ El alcance de este documento se limita exclusivamente a las pruebas unitarias de
 
 ## 3. Metodología de Diseño
 
-Para garantizar una cobertura técnica superior al 80% de las unidades core de NextCRM, se emplean las siguientes técnicas:
+Para garantizar una cobertura técnica superior al 85% de las unidades core de NextCRM, se emplean las siguientes técnicas:
 
 ### 3.1. Técnicas de Caja Negra (Validaciones de Entrada)
 
