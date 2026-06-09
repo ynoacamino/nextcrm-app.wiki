@@ -28,16 +28,27 @@ Para el primer hito se consideran los siguientes entregables:
 
 - GitHub Project: https://github.com/users/ynoacamino/projects/2
 - GitHub Pages: https://ynoacamino.github.io/nextcrm-app/
+- Demo en vivo: https://nextcrm.ynoacamino.me
 - Repositorio del grupo: https://github.com/ynoacamino/nextcrm-app
 
 ## Páginas de la Wiki
 
+### Pruebas unitarias (Hito 1)
+
 - [[Plan de pruebas unitarias]]
-- [[Alcance de las pruebas]]
-- [[Módulos seleccionados]]
-- [[Herramientas y entorno de pruebas]]
-- [[Estrategia de pruebas unitarias]]
-- [[Casos de prueba propuestos]]
-- [[Criterios de entrada y salida]]
-- [[Responsables y cronograma]]
-- [[Evidencias del Hito 1]]
+- [[Diseño de casos de pruebas unitarias]]
+- [[Informe de ejecución de casos de pruebas unitarias]]
+- [[Reflexion hito 01]]
+
+### Pruebas funcionales
+
+- [[Diseño de casos de pruebas funcionales]]
+- [[Informe de casos de pruebas funcionales]]
+
+### Pruebas de integración
+
+- [[Plan de Pruebas de integracion]]
+
+### Documentación
+
+- [[Manual de usuario]]
