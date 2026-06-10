@@ -386,7 +386,7 @@ El cronograma con las actividades detalladas (estructura, diseño de casos, conf
 
 | Fase | Actividad | Inicio | Fin | Responsable |
 | --- | --- | --- | --- | --- |
-| 1 | A1. Estructura general | Por definir | Por definir | Test Design / Automation |
+| 1 | A1. Estructura general | 28/05/26 | Por definir | Test Design / Automation |
 | 2 | A2. Especificación de casos | Por definir | Por definir | Test Analyst |
 | 3 | A3. Entorno de pruebas | Por definir | Por definir | Test Architect |
 | 4 | A4. Primer ciclo | Por definir | Por definir | Test Analyst |
