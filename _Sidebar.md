@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Plan de pruebas unitarias]]
+- [[Informe de ejecución de casos de pruebas unitarias]]
 
 ## Enlaces del proyecto
 
