@@ -5,14 +5,14 @@
 ## Pruebas unitarias (Hito 1)
 
 - [[Plan de pruebas unitarias]]
-- [[Diseño de casos de pruebas unitarias]]
+- [[Diseño casos de pruebas unitarias]]
 - [[Informe de ejecución de casos de pruebas unitarias]]
 - [[Reflexion hito 01]]
 
 ## Pruebas funcionales
 
-- [[Diseño de casos de pruebas funcionales]]
-- [[Informe de casos de pruebas funcionales]]
+- [[Diseño casos de pruebas funcionales]]
+- [[Informe casos de pruebas funcionales]]
 
 ## Pruebas de integración
 
