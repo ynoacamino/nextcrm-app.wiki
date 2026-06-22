@@ -84,7 +84,7 @@ El spinner de carga se activa al presionar "Guardar" y no finaliza. La actividad
 Bloquea por completo la funcionalidad de registro de actividades del tipo Meeting. Al no poder crear actividades, los casos de prueba de edición (CPF-0024-01) y eliminación (CPF-0024-03) tampoco pueden ejecutarse, generando un efecto cascada en tres casos adicionales.
 
 **Evidencia:** `images/functional-tests/CPF-0007-01.png`
-
+![CPF-0001-01](images/functional-tests/CPF-0001-01.png)
 ---
 
 #### DEF-002 — El sistema se cuelga indefinidamente al crear una actividad de tipo Note con múltiples entidades vinculadas
