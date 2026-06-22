@@ -46,10 +46,10 @@ Los defectos aquí descritos fueron detectados en la fase de pruebas funcionales
 
 | Severidad | Criterio |
 |---|---|
-| 🔴 **Crítico** | Bloquea completamente una funcionalidad principal; impide continuar con otros casos de prueba dependientes |
-| 🟠 **Alto** | La funcionalidad no opera correctamente pero existe algún flujo alternativo o afecta funcionalidad secundaria |
-| 🟡 **Medio** | Validación de negocio ausente; el sistema acepta datos inválidos pero no provoca error del servidor |
-| 🟢 **Bajo** | Comportamiento incorrecto menor; afecta la experiencia del usuario pero no la integridad de datos |
+| **Crítico** | Bloquea completamente una funcionalidad principal; impide continuar con otros casos de prueba dependientes |
+| **Alto** | La funcionalidad no opera correctamente pero existe algún flujo alternativo o afecta funcionalidad secundaria |
+| **Medio** | Validación de negocio ausente; el sistema acepta datos inválidos pero no provoca error del servidor |
+| **Bajo** | Comportamiento incorrecto menor; afecta la experiencia del usuario pero no la integridad de datos |
 
 ---
 
@@ -68,7 +68,7 @@ Los defectos aquí descritos fueron detectados en la fase de pruebas funcionales
 | **ID Defecto** | DEF-001 |
 | **Caso de Prueba** | CPF-0007-01 |
 | **Módulo** | Activities |
-| **Severidad** | 🔴 Crítico |
+| **Severidad** | Crítico |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -84,7 +84,7 @@ El spinner de carga se activa al presionar "Guardar" y no finaliza. La actividad
 Bloquea por completo la funcionalidad de registro de actividades del tipo Meeting. Al no poder crear actividades, los casos de prueba de edición (CPF-0024-01) y eliminación (CPF-0024-03) tampoco pueden ejecutarse, generando un efecto cascada en tres casos adicionales.
 
 **Evidencia:** `images/functional-tests/CPF-0007-01.png`
-![CPF-0001-01](images/functional-tests/CPF-0001-01.png)
+
 ---
 
 #### DEF-002 — El sistema se cuelga indefinidamente al crear una actividad de tipo Note con múltiples entidades vinculadas
@@ -94,7 +94,7 @@ Bloquea por completo la funcionalidad de registro de actividades del tipo Meetin
 | **ID Defecto** | DEF-002 |
 | **Caso de Prueba** | CPF-0007-02 |
 | **Módulo** | Activities |
-| **Severidad** | 🔴 Crítico |
+| **Severidad** | Crítico |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -120,7 +120,7 @@ Bloquea la característica de vinculación múltiple de actividades, que es una 
 | **ID Defecto** | DEF-003 |
 | **Caso de Prueba** | CPF-0024-01 |
 | **Módulo** | Activities |
-| **Severidad** | 🔴 Crítico |
+| **Severidad** | Crítico |
 | **Estado** | Abierto (bloqueado por DEF-001) |
 
 **Descripción:**
@@ -146,7 +146,7 @@ La funcionalidad de edición de actividades es completamente inaccesible en el e
 | **ID Defecto** | DEF-004 |
 | **Caso de Prueba** | CPF-0024-02 |
 | **Módulo** | Activities |
-| **Severidad** | 🔴 Crítico |
+| **Severidad** | Crítico |
 | **Estado** | Abierto (bloqueado por DEF-001) |
 
 **Descripción:**
@@ -169,7 +169,7 @@ No aplica. No existe actividad sobre la cual ejecutar el caso de prueba.
 | **ID Defecto** | DEF-005 |
 | **Caso de Prueba** | CPF-0024-03 |
 | **Módulo** | Activities |
-| **Severidad** | 🔴 Crítico |
+| **Severidad** | Crítico |
 | **Estado** | Abierto (bloqueado por DEF-001) |
 
 **Descripción:**
@@ -196,7 +196,7 @@ No aplica. No existe actividad sobre la cual ejecutar la eliminación.
 | **ID Defecto** | DEF-006 |
 | **Caso de Prueba** | CPF-0011-01 |
 | **Módulo** | Account-Products |
-| **Severidad** | 🔴 Crítico |
+| **Severidad** | Crítico |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -222,7 +222,7 @@ Bloquea por completo el sub-módulo de Account-Products. Al no poder crear asign
 | **ID Defecto** | DEF-007 |
 | **Caso de Prueba** | CPF-0011-02 |
 | **Módulo** | Account-Products |
-| **Severidad** | 🟠 Alto |
+| **Severidad** | Alto |
 | **Estado** | Abierto (posiblemente bloqueado por DEF-006) |
 
 **Descripción:**
@@ -245,7 +245,7 @@ Error de servidor: *"This page couldn't load. A server error occurred."*
 | **ID Defecto** | DEF-008 |
 | **Caso de Prueba** | CPF-0011-05 |
 | **Módulo** | Account-Products |
-| **Severidad** | 🟠 Alto |
+| **Severidad** | Alto |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -268,7 +268,7 @@ Error de servidor: *"This page couldn't load. A server error occurred."*
 | **ID Defecto** | DEF-009 |
 | **Caso de Prueba** | CPF-0011-06 |
 | **Módulo** | Account-Products |
-| **Severidad** | 🟠 Alto |
+| **Severidad** | Alto |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -291,7 +291,7 @@ Error de servidor: *"This page couldn't load. A server error occurred."*
 | **ID Defecto** | DEF-010 |
 | **Caso de Prueba** | CPF-0011-07 |
 | **Módulo** | Account-Products |
-| **Severidad** | 🟠 Alto |
+| **Severidad** | Alto |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -318,7 +318,7 @@ Error de servidor: *"This page couldn't load. A server error occurred."*
 | **ID Defecto** | DEF-011 |
 | **Caso de Prueba** | CPF-0003-02 |
 | **Módulo** | Contacts |
-| **Severidad** | 🟡 Medio |
+| **Severidad** | Medio |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -348,7 +348,7 @@ La restricción no documentada en el formulario puede generar confusión en usua
 | **ID Defecto** | DEF-012 |
 | **Caso de Prueba** | CPF-0004-02 |
 | **Módulo** | Leads |
-| **Severidad** | 🟡 Medio |
+| **Severidad** | Medio |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -378,7 +378,7 @@ Posible error en la validación del esquema Prisma o en la Server Action que no 
 | **ID Defecto** | DEF-013 |
 | **Caso de Prueba** | CPF-0005-05 |
 | **Módulo** | Opportunities |
-| **Severidad** | 🟡 Medio |
+| **Severidad** | Medio |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -408,7 +408,7 @@ Datos financieros incorrectos pueden afectar reportes, análisis de pipeline y c
 | **ID Defecto** | DEF-014 |
 | **Caso de Prueba** | CPF-0008-05 |
 | **Módulo** | Products |
-| **Severidad** | 🟡 Medio |
+| **Severidad** | Medio |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -438,7 +438,7 @@ Productos con precios negativos pueden generar errores en cálculos de facturaci
 | **ID Defecto** | DEF-015 |
 | **Caso de Prueba** | CPF-0013-03 |
 | **Módulo** | Targets |
-| **Severidad** | 🟢 Bajo |
+| **Severidad** | Bajo |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -464,7 +464,7 @@ Puede resultar en importaciones silenciosas de datos incompletos, donde campos i
 | **ID Defecto** | DEF-016 |
 | **Caso de Prueba** | CPF-0013-04 |
 | **Módulo** | Targets |
-| **Severidad** | 🟢 Bajo |
+| **Severidad** | Bajo |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -494,7 +494,7 @@ Puede generar importaciones corruptas o parciales sin advertencia al usuario. N�
 | **ID Defecto** | DEF-017 |
 | **Caso de Prueba** | CPF-0028-01 |
 | **Módulo** | Target-Lists |
-| **Severidad** | 🟠 Alto |
+| **Severidad** | Alto |
 | **Estado** | Abierto |
 
 **Descripción:**
@@ -517,23 +517,23 @@ Los usuarios no pueden corregir errores tipográficos ni actualizar el nombre de
 
 | ID | Módulo | Descripción breve | Severidad | Estado |
 |---|---|---|---|---|
-| DEF-001 | Activities | Sistema colgado al crear actividad Meeting | 🔴 Crítico | Abierto |
-| DEF-002 | Activities | Sistema colgado al crear actividad Note con múltiples entidades | 🔴 Crítico | Abierto |
-| DEF-003 | Activities | No se puede editar actividad (bloqueado por DEF-001) | 🔴 Crítico | Abierto |
-| DEF-004 | Activities | No se valida title vacío al editar (bloqueado por DEF-001) | 🔴 Crítico | Abierto |
-| DEF-005 | Activities | No se puede eliminar actividad (bloqueado por DEF-001) | 🔴 Crítico | Abierto |
-| DEF-006 | Account-Products | Error de servidor al asignar producto a cuenta | 🔴 Crítico | Abierto |
-| DEF-007 | Account-Products | Error de servidor al validar quantity = 0 | 🟠 Alto | Abierto |
-| DEF-008 | Account-Products | Error de servidor al asignar producto duplicado | 🟠 Alto | Abierto |
-| DEF-009 | Account-Products | Error de servidor con fechas incoherentes | 🟠 Alto | Abierto |
-| DEF-010 | Account-Products | Error de servidor con currency inválida | 🟠 Alto | Abierto |
-| DEF-011 | Contacts | No permite crear contacto sin cuenta | 🟡 Medio | Abierto |
-| DEF-012 | Leads | Error de servidor con last_name de 1 carácter | 🟡 Medio | Abierto |
-| DEF-013 | Opportunities | Acepta budget negativo sin validar | 🟡 Medio | Abierto |
-| DEF-014 | Products | Acepta unit_price negativo sin validar | 🟡 Medio | Abierto |
-| DEF-015 | Targets | No rechaza CSV con columnas no mapeadas | 🟢 Bajo | Abierto |
-| DEF-016 | Targets | Acepta archivos con formato no soportado | 🟢 Bajo | Abierto |
-| DEF-017 | Target-Lists | No permite editar nombre de lista de targets | 🟠 Alto | Abierto |
+| DEF-001 | Activities | Sistema colgado al crear actividad Meeting | Crítico | Abierto |
+| DEF-002 | Activities | Sistema colgado al crear actividad Note con múltiples entidades | Crítico | Abierto |
+| DEF-003 | Activities | No se puede editar actividad (bloqueado por DEF-001) | Crítico | Abierto |
+| DEF-004 | Activities | No se valida title vacío al editar (bloqueado por DEF-001) | Crítico | Abierto |
+| DEF-005 | Activities | No se puede eliminar actividad (bloqueado por DEF-001) | Crítico | Abierto |
+| DEF-006 | Account-Products | Error de servidor al asignar producto a cuenta | Crítico | Abierto |
+| DEF-007 | Account-Products | Error de servidor al validar quantity = 0 | Alto | Abierto |
+| DEF-008 | Account-Products | Error de servidor al asignar producto duplicado | Alto | Abierto |
+| DEF-009 | Account-Products | Error de servidor con fechas incoherentes | Alto | Abierto |
+| DEF-010 | Account-Products | Error de servidor con currency inválida | Alto | Abierto |
+| DEF-011 | Contacts | No permite crear contacto sin cuenta | Medio | Abierto |
+| DEF-012 | Leads | Error de servidor con last_name de 1 carácter | Medio | Abierto |
+| DEF-013 | Opportunities | Acepta budget negativo sin validar | Medio | Abierto |
+| DEF-014 | Products | Acepta unit_price negativo sin validar | Medio | Abierto |
+| DEF-015 | Targets | No rechaza CSV con columnas no mapeadas | Bajo | Abierto |
+| DEF-016 | Targets | Acepta archivos con formato no soportado | Bajo | Abierto |
+| DEF-017 | Target-Lists | No permite editar nombre de lista de targets | Alto | Abierto |
 
 ---
 
