@@ -50,28 +50,6 @@ El sistema evaluado corresponde a un CRM desarrollado con Next.js, Prisma ORM y 
 - Activities puede asociarse a cualquier entidad CRM.
 - Todos los módulos interactúan con la Base de Datos.
 
-## 2.3 Flujo general de datos
-
-```text
-Usuario
-   ↓
-Interfaz CRM
-   ↓
-Server Actions
-   ↓
-Prisma ORM
-   ↓
-Base de Datos
-
-Base de Datos
-   ↑
-Prisma ORM
-   ↑
-Server Actions
-   ↑
-Interfaz CRM
-```
-
 ---
 
 # 3. Entorno de Pruebas
