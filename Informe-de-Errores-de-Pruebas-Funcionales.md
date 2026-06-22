@@ -83,7 +83,7 @@ El spinner de carga se activa al presionar "Guardar" y no finaliza. La actividad
 **Impacto:**
 Bloquea por completo la funcionalidad de registro de actividades del tipo Meeting. Al no poder crear actividades, los casos de prueba de edición (CPF-0024-01) y eliminación (CPF-0024-03) tampoco pueden ejecutarse, generando un efecto cascada en tres casos adicionales.
 
-**Evidencia:** `images/functional-tests/CPF-0007-01.png`
+![CPF-0007-01](images/functional-tests/CPF-0007-01.png)
 
 ---
 
@@ -109,7 +109,7 @@ El indicador de carga permanece activo sin fin. No se crea ninguna actividad ni 
 **Impacto:**
 Bloquea la característica de vinculación múltiple de actividades, que es una de las funcionalidades centrales del módulo. Junto con DEF-001, deja el módulo de Activities completamente inoperante para crear registros.
 
-**Evidencia:** `images/functional-tests/CPF-0007-02.png`
+![CPF-0007-02](images/functional-tests/CPF-0007-02.png)
 
 ---
 
@@ -135,7 +135,7 @@ No se puede llegar al paso de edición. Al presionar "Guardar" en la creación, 
 **Impacto:**
 La funcionalidad de edición de actividades es completamente inaccesible en el entorno actual.
 
-**Evidencia:** `images/functional-tests/CPF-0024-01.png`
+![CPF-0024-01](images/functional-tests/CPF-0024-01.png)
 
 ---
 
@@ -158,7 +158,7 @@ Al intentar guardar una edición con el campo `title` vacío, el sistema muestra
 **Resultado obtenido:**
 No aplica. No existe actividad sobre la cual ejecutar el caso de prueba.
 
-**Evidencia:** `images/functional-tests/CPF-0024-02.png`
+![CPF-0024-02](images/functional-tests/CPF-0024-02.png)
 
 ---
 
@@ -181,7 +181,7 @@ Una actividad existente puede eliminarse lógicamente (se marca con `deletedAt`)
 **Resultado obtenido:**
 No aplica. No existe actividad sobre la cual ejecutar la eliminación.
 
-**Evidencia:** `images/functional-tests/CPF-0024-03.png`
+![CPF-0024-03](images/functional-tests/CPF-0024-03.png)
 
 ---
 
@@ -211,7 +211,7 @@ El sistema muestra: *"This page couldn't load. A server error occurred. Reload t
 **Impacto:**
 Bloquea por completo el sub-módulo de Account-Products. Al no poder crear asignaciones, los casos de validación (CPF-0011-02, 05, 06, 07) tampoco pudieron ejecutarse correctamente.
 
-**Evidencia:** `images/functional-tests/CPF-0011-01.png`
+![CPF-0011-01](images/functional-tests/CPF-0011-01.png)
 
 ---
 
@@ -234,7 +234,7 @@ El sistema muestra "Error: cantidad mínima 1" e impide la creación de la asign
 **Resultado obtenido:**
 Error de servidor: *"This page couldn't load. A server error occurred."*
 
-**Evidencia:** `images/functional-tests/CPF-0011-02.png`
+![CPF-0011-02](images/functional-tests/CPF-0011-02.png)
 
 ---
 
@@ -257,7 +257,7 @@ El sistema muestra "Error: duplicado activo/pendiente" e impide crear una segund
 **Resultado obtenido:**
 Error de servidor: *"This page couldn't load. A server error occurred."*
 
-**Evidencia:** `images/functional-tests/CPF-0011-05.png`
+![CPF-0011-05](images/functional-tests/CPF-0011-05.png)
 
 ---
 
@@ -280,7 +280,7 @@ El sistema muestra "Error: end_date anterior a start_date" y bloquea el envío d
 **Resultado obtenido:**
 Error de servidor: *"This page couldn't load. A server error occurred."*
 
-**Evidencia:** `images/functional-tests/CPF-0011-06.png`
+![CPF-0011-06](images/functional-tests/CPF-0011-06.png)
 
 ---
 
@@ -303,7 +303,7 @@ El sistema muestra "Error: moneda inválida" e impide guardar la asignación.
 **Resultado obtenido:**
 Error de servidor: *"This page couldn't load. A server error occurred."*
 
-**Evidencia:** `images/functional-tests/CPF-0011-07.png`
+![CPF-0011-07](images/functional-tests/CPF-0011-07.png)
 
 ---
 
@@ -333,7 +333,7 @@ El sistema responde: *"Error: No se pudo crear el contacto"*, sin especificar qu
 **Impacto:**
 La restricción no documentada en el formulario puede generar confusión en usuarios que intenten registrar contactos independientes.
 
-**Evidencia:** `images/functional-tests/CPF-0003-02.png`
+![CPF-0003-02](images/functional-tests/CPF-0003-02.png)
 
 ---
 
@@ -363,7 +363,7 @@ El servidor reporta corrupción y la página no se recupera sin recarga manual.
 **Impacto:**
 Posible error en la validación del esquema Prisma o en la Server Action que no maneja correctamente cadenas de un solo carácter.
 
-**Evidencia:** `images/functional-tests/CPF-0004-02.png`
+![CPF-0004-02](images/functional-tests/CPF-0004-02.png)
 
 ---
 
@@ -393,7 +393,7 @@ La oportunidad se crea exitosamente con un `budget` negativo. No se muestra ning
 **Impacto:**
 Datos financieros incorrectos pueden afectar reportes, análisis de pipeline y cálculos de proyección de ingresos.
 
-**Evidencia:** `images/functional-tests/CPF-0005-05-FALLIDO.png`
+![CPF-0005-05](images/functional-tests/CPF-0005-05-FALLIDO.png)
 
 ---
 
@@ -423,7 +423,7 @@ El producto se crea exitosamente con `unit_price` negativo. No se muestra ningú
 **Impacto:**
 Productos con precios negativos pueden generar errores en cálculos de facturación, cotizaciones y asignaciones a cuentas. Nótese que la importación CSV sí valida precios negativos (CPF-0009-08 exitoso), lo que indica una inconsistencia entre la validación del formulario y la del importador.
 
-**Evidencia:** `images/functional-tests/CPF-0008-05.png`
+![CPF-0008-05](images/functional-tests/CPF-0008-05.png)
 
 ---
 
@@ -453,7 +453,7 @@ El sistema procesa el archivo ignorando las columnas no reconocidas sin notifica
 **Impacto:**
 Puede resultar en importaciones silenciosas de datos incompletos, donde campos importantes quedan vacíos sin que el usuario lo sepa.
 
-**Evidencia:** `images/functional-tests/CPF-0013-03-FALLIDO.png`
+![CPF-0013-03](images/functional-tests/CPF-0013-03-FALLIDO.png)
 
 ---
 
@@ -479,7 +479,7 @@ El sistema acepta el archivo y lo procesa sin mostrar ningún mensaje de error r
 **Impacto:**
 Puede generar importaciones corruptas o parciales sin advertencia al usuario. Nótese que la importación de productos sí valida el formato (CPF-0009-04 exitoso), lo que indica una inconsistencia entre módulos.
 
-**Evidencia:** `images/functional-tests/CPF-0013-04-FALLIDO.png`
+![CPF-0013-04](images/functional-tests/CPF-0013-04-FALLIDO.png)
 
 ---
 
@@ -509,7 +509,7 @@ La interfaz no permite editar el campo `name`; el botón de guardado no tiene ef
 **Impacto:**
 Los usuarios no pueden corregir errores tipográficos ni actualizar el nombre de las listas de targets existentes, obligándolos a eliminar y recrear la lista.
 
-**Evidencia:** `images/functional-tests/CPF-0028-01.png`
+![CPF-0028-01](images/functional-tests/CPF-0028-01.png)
 
 ---
 
