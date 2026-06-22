@@ -1,85 +1,26 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Informe de Defectos — Pruebas Funcionales NextCRM</h1>
-<h2>Índice</h2>
-<ul>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#1-introducci%C3%B3n">1. Introducción</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#2-resumen-ejecutivo">2. Resumen Ejecutivo</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#3-clasificaci%C3%B3n-de-severidad">3. Clasificación de Severidad</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#4-defectos-por-m%C3%B3dulo">4. Defectos por Módulo</a>
-<ul>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#41-m%C3%B3dulo-activities">4.1 Módulo: Activities</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#42-m%C3%B3dulo-account-products">4.2 Módulo: Account-Products</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#43-m%C3%B3dulo-contacts">4.3 Módulo: Contacts</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#44-m%C3%B3dulo-leads">4.4 Módulo: Leads</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#45-m%C3%B3dulo-opportunities">4.5 Módulo: Opportunities</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#46-m%C3%B3dulo-products">4.6 Módulo: Products</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#47-m%C3%B3dulo-targets">4.7 Módulo: Targets</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#48-m%C3%B3dulo-target-lists">4.8 Módulo: Target-Lists</a></li>
-</ul>
-</li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#5-resumen-de-defectos">5. Resumen de Defectos</a></li>
-<li><a href="https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#6-recomendaciones">6. Recomendaciones</a></li>
-</ul>
-<hr>
-<h2>1. Introducción</h2>
-<p>El presente documento registra los defectos identificados durante la ejecución de las pruebas funcionales sobre el sistema <strong>NextCRM</strong> (fork: <a href="https://github.com/ynoacamino/nextcrm-app">ynoacamino/nextcrm-app</a>), construido sobre Next.js 16, React 19, TypeScript, Prisma 7 y PostgreSQL.</p>
-<p>Los defectos aquí descritos fueron detectados en la fase de pruebas funcionales manuales y se extraen directamente del <strong>Informe de Casos de Prueba Funcionales</strong>. Cada defecto referencia el caso de prueba que lo originó para facilitar su trazabilidad y reproducibilidad.</p>
-<hr>
-<h2>2. Resumen Ejecutivo</h2>
-
-Métrica | Valor
--- | --
-Total de casos ejecutados | 97
-Casos exitosos | 80
-Casos fallidos | 17
-Tasa de éxito | 82.5%
-Tasa de defectos | 17.5%
-Defectos críticos | 6
-Defectos altos | 5
-Defectos medios | 4
-Defectos bajos | 2
-
-
-<hr>
-<h2>6. Recomendaciones</h2>
-<h3>Prioridad inmediata (Críticos)</h3>
-<p><strong>DEF-001 / DEF-002 — Activities:</strong> Investigar la Server Action de creación de actividades (<code>createActivity</code>). El cuelgue indefinido sugiere una promesa no resuelta o un timeout silencioso en la capa de Prisma al intentar crear registros en <code>crm_Activities</code> y <code>crm_ActivityLinks</code> simultáneamente. Se recomienda revisar los logs del servidor durante la ejecución y verificar que la transacción Prisma finalice correctamente.</p>
-<p><strong>DEF-006 y derivados — Account-Products:</strong> El error de servidor generalizado en todo el sub-módulo indica un problema estructural en la capa de backend (Server Action o esquema Prisma) antes incluso de llegar a las validaciones de negocio. Se recomienda revisar la ruta y los permisos de la Server Action asociada, así como los logs de PostgreSQL.</p>
-<h3>Prioridad media (Validaciones de datos)</h3>
-<p><strong>DEF-013 / DEF-014 — Números negativos:</strong> Agregar validación <code>min(0)</code> en los esquemas Zod correspondientes a <code>budget</code> (Opportunities) y <code>unit_price</code> (Products). Nótese que el importador CSV de Products ya tiene esta validación correctamente implementada, por lo que puede tomarse como referencia para el formulario.</p>
-<p><strong>DEF-011 — Contacts:</strong> Revisar si la restricción de cuenta obligatoria es intencional. Si lo es, debe reflejarse visualmente en el formulario como campo requerido con mensaje claro. Si no lo es, debe eliminarse la restricción en la Server Action.</p>
-<p><strong>DEF-012 — Leads:</strong> Verificar el esquema Zod del campo <code>last_name</code> para aceptar cadenas de longitud 1 sin provocar un error de servidor. Posiblemente existe una restricción de longitud mínima aplicada incorrectamente a nivel de base de datos.</p>
-<h3>Prioridad baja (Mejoras de UX)</h3>
-<p><strong>DEF-015 / DEF-016 — Importación de Targets:</strong> Aplicar las mismas validaciones de formato y mapeo que ya funcionan correctamente en la importación de Products, extendiendo la lógica existente al módulo de Targets.</p>
-<p><strong>DEF-017 — Target-Lists:</strong> Verificar que el componente de edición del campo <code>name</code> esté correctamente enlazado a su manejador de eventos y que la Server Action de actualización esté siendo invocada.</p>
-<hr>
-<p><em>Documento generado a partir del Informe de Casos de Prueba Funcionales — NextCRM.</em>
-<em>Referencia: ISO/IEC/IEEE 29119 — Pruebas de Software.</em></p></body></html><!--EndFragment-->
-</body>
-</html># Informe de Defectos — Pruebas Funcionales NextCRM
+# Informe de Defectos — Pruebas Funcionales NextCRM
 
 ## Índice
-- [[1. Introducción](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#1-introducci%C3%B3n)](#1-introducción)
-- [[2. Resumen Ejecutivo](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#2-resumen-ejecutivo)](#2-resumen-ejecutivo)
-- [[3. Clasificación de Severidad](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#3-clasificaci%C3%B3n-de-severidad)](#3-clasificación-de-severidad)
-- [[4. Defectos por Módulo](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#4-defectos-por-m%C3%B3dulo)](#4-defectos-por-módulo)
-  - [[4.1 Módulo: Activities](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#41-m%C3%B3dulo-activities)](#41-módulo-activities)
-  - [[4.2 Módulo: Account-Products](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#42-m%C3%B3dulo-account-products)](#42-módulo-account-products)
-  - [[4.3 Módulo: Contacts](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#43-m%C3%B3dulo-contacts)](#43-módulo-contacts)
-  - [[4.4 Módulo: Leads](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#44-m%C3%B3dulo-leads)](#44-módulo-leads)
-  - [[4.5 Módulo: Opportunities](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#45-m%C3%B3dulo-opportunities)](#45-módulo-opportunities)
-  - [[4.6 Módulo: Products](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#46-m%C3%B3dulo-products)](#46-módulo-products)
-  - [[4.7 Módulo: Targets](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#47-m%C3%B3dulo-targets)](#47-módulo-targets)
-  - [[4.8 Módulo: Target-Lists](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#48-m%C3%B3dulo-target-lists)](#48-módulo-target-lists)
-- [[5. Resumen de Defectos](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#5-resumen-de-defectos)](#5-resumen-de-defectos)
-- [[6. Recomendaciones](https://claude.ai/chat/1d98ee2f-2f94-41d1-8314-300fbdcba0a0#6-recomendaciones)](#6-recomendaciones)
+- [1. Introducción](#1-introducción)
+- [2. Resumen Ejecutivo](#2-resumen-ejecutivo)
+- [3. Clasificación de Severidad](#3-clasificación-de-severidad)
+- [4. Defectos por Módulo](#4-defectos-por-módulo)
+  - [4.1 Módulo: Activities](#41-módulo-activities)
+  - [4.2 Módulo: Account-Products](#42-módulo-account-products)
+  - [4.3 Módulo: Contacts](#43-módulo-contacts)
+  - [4.4 Módulo: Leads](#44-módulo-leads)
+  - [4.5 Módulo: Opportunities](#45-módulo-opportunities)
+  - [4.6 Módulo: Products](#46-módulo-products)
+  - [4.7 Módulo: Targets](#47-módulo-targets)
+  - [4.8 Módulo: Target-Lists](#48-módulo-target-lists)
+- [5. Resumen de Defectos](#5-resumen-de-defectos)
+- [6. Recomendaciones](#6-recomendaciones)
 
 ---
 
 ## 1. Introducción
 
-El presente documento registra los defectos identificados durante la ejecución de las pruebas funcionales sobre el sistema **NextCRM** (fork: [[ynoacamino/nextcrm-app](https://github.com/ynoacamino/nextcrm-app)](https://github.com/ynoacamino/nextcrm-app)), construido sobre Next.js 16, React 19, TypeScript, Prisma 7 y PostgreSQL.
+El presente documento registra los defectos identificados durante la ejecución de las pruebas funcionales sobre el sistema **NextCRM** (fork: [ynoacamino/nextcrm-app](https://github.com/ynoacamino/nextcrm-app)), construido sobre Next.js 16, React 19, TypeScript, Prisma 7 y PostgreSQL.
 
 Los defectos aquí descritos fueron detectados en la fase de pruebas funcionales manuales y se extraen directamente del **Informe de Casos de Prueba Funcionales**. Cada defecto referencia el caso de prueba que lo originó para facilitar su trazabilidad y reproducibilidad.
 
@@ -622,3 +563,4 @@ Los usuarios no pueden corregir errores tipográficos ni actualizar el nombre de
 
 *Documento generado a partir del Informe de Casos de Prueba Funcionales — NextCRM.*
 *Referencia: ISO/IEC/IEEE 29119 — Pruebas de Software.*
+
