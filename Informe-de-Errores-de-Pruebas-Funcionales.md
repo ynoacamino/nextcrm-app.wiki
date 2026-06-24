@@ -561,6 +561,3 @@ Los usuarios no pueden corregir errores tipográficos ni actualizar el nombre de
 
 ---
 
-*Documento generado a partir del Informe de Casos de Prueba Funcionales — NextCRM.*
-*Referencia: ISO/IEC/IEEE 29119 — Pruebas de Software.*
-
