@@ -48,6 +48,8 @@ Para el primer hito se consideran los siguientes entregables:
 ### Pruebas de integración
 
 - [[Plan de Pruebas de integracion]]
+- [[Puntos de integración críticos]]
+- [[Diseño de Pruebas de Integración]]
 
 ### Documentación
 
