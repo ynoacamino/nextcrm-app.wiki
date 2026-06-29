@@ -2,7 +2,7 @@
 
 - [[Home]]
 
-## Pruebas unitarias (Hito 1)
+## Pruebas unitarias
 
 - [[Plan de pruebas unitarias]]
 - [[Diseño casos de  pruebas unitarias]]
@@ -13,12 +13,14 @@
 
 - [[Diseño casos de pruebas funcionales]]
 - [[Informe casos pruebas funcionales]]
+- [[Informe de Errores de Pruebas Funcionales]]
 
 ## Pruebas de integración
 
 - [[Plan de Pruebas de integracion]]
 - [[Puntos de integración críticos]]
 - [[Diseño de Pruebas de Integración]]
+- [[Informe de Pruebas de Integracion]]
 
 ## Documentación
 
