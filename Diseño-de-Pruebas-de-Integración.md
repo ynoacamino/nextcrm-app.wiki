@@ -105,7 +105,7 @@ Todos los casos de integración se identifican con un código PI<XX>-NNN:
 | PIAL-NNN | Audit Log | 4 |
 | PISD-NNN | Soft Delete transversal | 4 |
 | PIPR-NNN | Products | 2 |
-| Total | | 130 |
+| Total | | 140 |
 
 Cada identificador se numera correlativamente de 001 a NNN dentro de su prefijo. El sufijo numérico no codifica prioridad ni tipo de caso; esa información se documenta explícitamente en la sección 6. Nota: algunos prefijos presentan saltos en la numeración (por ejemplo, PIA-016 a PIA-019 o PIAC-026 a PIAC-030) porque esos casos se agregaron después del diseño inicial para cubrir validaciones de borde descubiertas durante la implementación.
 
@@ -267,7 +267,7 @@ No pasa:
 | Audit Log | PIAL | 4 | U-AUD-01..04 |
 | Soft Delete | PISD | 4 | Transversal |
 | Products | PIPR | 2 | — |
-| Total | | 130 | |
+| Total | | 140 | |
 
 ---
 
@@ -275,7 +275,7 @@ No pasa:
 
 ## 5.1 Resumen general
 
-El presente diseño contempla 130 casos de prueba de integración distribuidos en diez módulos. Los módulos transversales de Audit Log y Soft Delete verifican el comportamiento correcto en todas las entidades.
+El presente diseño contempla 140 casos de prueba de integración distribuidos en diez módulos. Los módulos transversales de Audit Log y Soft Delete verifican el comportamiento correcto en todas las entidades.
 
 - Auth PIA: 19 casos
 - Accounts PIAC: 25 casos
@@ -696,7 +696,7 @@ Severidad total: 12 riesgos. Ninguno alcanza el rango crítico (≥20). Uno se c
 
 La suite se considera completa cuando se cumplen las siguientes condiciones:
 
-- Cobertura: los 130 casos implementados están escritos y se ejecutan al menos una vez.
+- Cobertura: los 140 casos implementados están escritos y se ejecutan al menos una vez.
 - Tasa de éxito mínima: igual o superior al 90% de casos en estado Pasa en la primera ejecución.
 - Casos críticos sin fallas: los cinco casos marcados como críticos, que son PIA-006, PIAC-001, PILE-013, PIACT-003 y PIAL-002, deben pasar siempre.
 - Cero defectos críticos abiertos: cualquier defecto que rompa una Server Action (HTTP 500, fallo de transacción o pérdida de datos) debe estar corregido antes de cerrar la suite.
