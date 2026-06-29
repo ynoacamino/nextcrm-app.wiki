@@ -15,6 +15,7 @@
   - [5.8 Catálogo de Activities](#58-catálogo-de-activities-piact)
   - [5.9 Catálogo de Audit Log](#59-catálogo-de-audit-log-pial)
   - [5.10 Catálogo de Soft Delete](#510-catálogo-de-soft-delete-pisd)
+  - [5.11 Catálogo de Products](#511-catálogo-de-products-pipr)
 - [6. Matriz de trazabilidad](#6-matriz-de-trazabilidad)
 - [7. Análisis de riesgos](#7-análisis-de-riesgos)
 - [8. Criterios de finalización](#8-criterios-de-finalización)
@@ -51,6 +52,7 @@ El presente diseño cubre los siguientes módulos y operaciones del CRM:
 - Activities: creación con vínculo polimórfico a una o varias entidades, consulta por entidad, actualización y cambio de estado.
 - Audit Log: verificación de entrada tras update y filtrado por entidad y por usuario.
 - Soft Delete: verificación del campo deletedAt, ausencia en listados activos y restauración.
+- Products: validación de asignación de productos a cuentas (restricciones de estado y unicidad).
 
 ### 1.3.2 Limitaciones
 
@@ -91,20 +93,21 @@ En ambos casos la base de datos es real (PostgreSQL expuesto en localhost:5432 p
 
 Todos los casos de integración se identifican con un código PI<XX>-NNN:
 
-| Prefijo | Módulo | Casos planeados |
+| Prefijo | Módulo | Casos implementados |
 |---|---|---|
-| PIA-NNN | Auth | 15 |
-| PIAC-NNN | Accounts | 21 |
-| PICO-NNN | Contacts | 14 |
-| PILE-NNN | Leads | 18 |
+| PIA-NNN | Auth | 19 |
+| PIAC-NNN | Accounts | 25 |
+| PICO-NNN | Contacts | 17 |
+| PILE-NNN | Leads | 21 |
 | PIOP-NNN | Opportunities | 15 |
-| PICT-NNN | Contracts | 13 |
-| PIACT-NNN | Activities | 15 |
+| PICT-NNN | Contracts | 17 |
+| PIACT-NNN | Activities | 16 |
 | PIAL-NNN | Audit Log | 4 |
 | PISD-NNN | Soft Delete transversal | 4 |
-| Total | | 119 |
+| PIPR-NNN | Products | 2 |
+| Total | | 130 |
 
-Cada identificador se numera correlativamente de 001 a NNN dentro de su prefijo. El sufijo numérico no codifica prioridad ni tipo de caso; esa información se documenta explícitamente en la sección 6.
+Cada identificador se numera correlativamente de 001 a NNN dentro de su prefijo. El sufijo numérico no codifica prioridad ni tipo de caso; esa información se documenta explícitamente en la sección 6. Nota: algunos prefijos presentan saltos en la numeración (por ejemplo, PIA-016 a PIA-019 o PIAC-026 a PIAC-030) porque esos casos se agregaron después del diseño inicial para cubrir validaciones de borde descubiertas durante la implementación.
 
 ---
 
@@ -252,18 +255,19 @@ No pasa:
 
 ## 4.4 Módulos seleccionados y conteo de casos
 
-| Módulo | Prefijo | Casos planeados | Casos unitarios relacionados |
+| Módulo | Prefijo | Casos implementados | Casos unitarios relacionados |
 |---|---|---|---|
-| Auth | PIA | 15 | Cobertura E2E sin unit dedicado |
-| Accounts | PIAC | 21 | U-ACC-01..11 |
-| Contacts | PICO | 14 | U-CON-01..08 |
-| Leads | PILE | 18 | U-LEA-01..07 |
+| Auth | PIA | 19 | Cobertura E2E sin unit dedicado |
+| Accounts | PIAC | 25 | U-ACC-01..11 |
+| Contacts | PICO | 17 | U-CON-01..08 |
+| Leads | PILE | 21 | U-LEA-01..07 |
 | Opportunities | PIOP | 15 | U-OPP-01..08 |
-| Contracts | PICT | 13 | U-CON-01..06 |
-| Activities | PIACT | 15 | U-ACT-01..02 |
+| Contracts | PICT | 17 | U-CON-01..06 |
+| Activities | PIACT | 16 | U-ACT-01..02 |
 | Audit Log | PIAL | 4 | U-AUD-01..04 |
 | Soft Delete | PISD | 4 | Transversal |
-| Total | | 119 | |
+| Products | PIPR | 2 | — |
+| Total | | 130 | |
 
 ---
 
@@ -271,17 +275,18 @@ No pasa:
 
 ## 5.1 Resumen general
 
-El presente diseño contempla 119 casos de prueba de integración distribuidos en nueve módulos. Los módulos transversales de Audit Log y Soft Delete verifican el comportamiento correcto en todas las entidades.
+El presente diseño contempla 130 casos de prueba de integración distribuidos en diez módulos. Los módulos transversales de Audit Log y Soft Delete verifican el comportamiento correcto en todas las entidades.
 
-- Auth PIA: 15 casos
-- Accounts PIAC: 21 casos
-- Contacts PICO: 14 casos
-- Leads PILE: 18 casos
+- Auth PIA: 19 casos
+- Accounts PIAC: 25 casos
+- Contacts PICO: 17 casos
+- Leads PILE: 21 casos
 - Opportunities PIOP: 15 casos
-- Contracts PICT: 13 casos
-- Activities PIACT: 15 casos
+- Contracts PICT: 17 casos
+- Activities PIACT: 16 casos
 - Audit Log PIAL: 4 casos
 - Soft Delete PISD: 4 casos
+- Products PIPR: 2 casos
 
 ## 5.2 Catálogo de Auth (PIA)
 
@@ -302,6 +307,10 @@ El flujo de autenticación cubre Better Auth basado en correo electrónico y cla
 - PIA-013 Retornar sesión nula al presentar una cookie de sesión inválida en un endpoint protegido.
 - PIA-014 Confirmar que la página de inicio de sesión sea accesible con una cookie de sesión activa sin provocar bucles de redirección.
 - PIA-015 Validar en la base de datos que el usuario autenticado posea el estado activo según el contrato establecido.
+- PIA-016 Rechazar la solicitud de código de verificación cuando se proporciona un tipo de operación inválido como "admin".
+- PIA-017 Rechazar el inicio de sesión cuando el código de verificación se envía para un correo electrónico no registrado.
+- PIA-018 Rechazar el inicio de sesión cuando el código de verificación ha expirado.
+- PIA-019 Validar que una cookie de sesión previamente activa deje de ser válida tras realizar el cierre de sesión (sign-out).
 
 ## 5.3 Catálogo de Accounts (PIAC)
 
@@ -328,6 +337,10 @@ Cubre el ciclo de vida completo de una cuenta, incluyendo la creación, consulta
 - PIAC-019 Retornar el listado de cuentas ordenadas alfabéticamente por su nombre.
 - PIAC-020 Incluir la cuenta de pruebas en el listado de cuentas activas.
 - PIAC-021 Excluir las cuentas eliminadas lógicamente del listado de cuentas activas.
+- PIAC-026 Rechazar la creación de una cuenta cuando el correo corporativo ya existe en otra cuenta.
+- PIAC-028 Rechazar la eliminación de una cuenta que ya ha sido eliminada lógicamente.
+- PIAC-029 Rechazar la restauración de una cuenta que no se encuentra en estado eliminado.
+- PIAC-030 Rechazar el registro de observación duplicada cuando el usuario ya está observando la cuenta.
 
 ## 5.4 Catálogo de Contacts (PICO)
 
@@ -347,6 +360,9 @@ Cubre la gestión de contactos asociados a cuentas, la actualización de campos 
 - PICO-012 Omitir el contacto eliminado lógicamente de las consultas directas.
 - PICO-013 Retornar los contactos activos asociados a una cuenta específica.
 - PICO-014 Excluir los contactos eliminados lógicamente del listado de contactos de la cuenta.
+- PICO-015 Convertir un campo assigned_account vacío a nulo en lugar de causar un error en PostgreSQL.
+- PICO-017 Rechazar la creación de un contacto cuando la cuenta asociada no existe en la base de datos.
+- PICO-018 Rechazar la restauración de un contacto si su cuenta asociada está eliminada lógicamente.
 
 ## 5.5 Catálogo de Leads (PILE)
 
@@ -370,6 +386,9 @@ Cubre la gestión de leads, incluyendo su creación, consulta, actualización, e
 - PILE-016 Actualizar el estado del target convertido para trazabilidad.
 - PILE-017 Retornar los leads activos incluyendo el lead de pruebas.
 - PILE-018 Excluir los leads eliminados lógicamente del listado de leads.
+- PILE-020 Rechazar la vinculación de un lead a una cuenta que ha sido eliminada lógicamente.
+- PILE-021 Rechazar la conversión de un target que ya fue marcado como convertido previamente.
+- PILE-022 Rechazar la conversión de un target que no existe o que ha sido eliminado lógicamente.
 
 ## 5.6 Catálogo de Opportunities (PIOP)
 
@@ -408,6 +427,10 @@ Cubre la gestión de contratos, la adición de partidas detalladas de contrato y
 - PICT-011 Establecer los campos de eliminación lógica al borrar un contrato.
 - PICT-012 Omitir el contrato eliminado lógicamente de las consultas directas.
 - PICT-013 Registrar una entrada de auditoría al eliminar lógicamente un contrato.
+- PICT-014 Rechazar la creación de un contrato cuando el valor proporcionado no es numérico (inyección de NaN).
+- PICT-015 Rechazar la creación de un contrato cuando el código de moneda no tiene exactamente 3 caracteres.
+- PICT-016 Rechazar la creación de un contrato cuando la fecha de fin es anterior a la fecha de inicio.
+- PICT-017 Rechazar la creación de un contrato cuando el valor proporcionado es negativo.
 
 ## 5.8 Catálogo de Activities (PIACT)
 
@@ -428,6 +451,7 @@ Cubre la gestión de actividades, la vinculación a entidades simples o múltipl
 - PIACT-013 Omitir del listado las actividades asociadas a otras entidades diferentes.
 - PIACT-014 Registrar la fecha y el usuario al eliminar lógicamente una actividad.
 - PIACT-015 Omitir la actividad eliminada lógicamente de los listados de la entidad.
+- PIACT-019 Rechazar la vinculación de una actividad a una entidad que no existe o que ha sido eliminada lógicamente.
 
 ## 5.9 Catálogo de Audit Log (PIAL)
 
@@ -446,6 +470,13 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 - PISD-002 Excluir las entidades eliminadas lógicamente de las consultas generales.
 - PISD-003 Limpiar los campos de eliminación lógica tras restaurar una entidad.
 - PISD-004 Incluir la entidad restaurada en las consultas generales de entidades activas.
+
+## 5.11 Catálogo de Products (PIPR)
+
+Verifica la validación de asignación de productos a cuentas, incluyendo restricciones de estado y unicidad.
+
+- PIPR-004 Rechazar la asignación de un producto que no se encuentra en estado ACTIVE.
+- PIPR-005 Rechazar la asignación duplicada de un producto que ya tiene una asignación activa en la cuenta.
 
 ---
 
@@ -470,6 +501,10 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 | PIA-013 | GET api/auth/get-session | — |
 | PIA-014 | GET /sign-in | — |
 | PIA-015 | GET api/auth/get-session | — |
+| PIA-016 | POST api/auth/email-otp/send-verification-otp | — |
+| PIA-017 | POST api/auth/sign-in/email-otp | — |
+| PIA-018 | POST api/auth/sign-in/email-otp | — |
+| PIA-019 | POST api/auth/sign-out | — |
 | PIAC-001 | createAccount | U-ACC-01 |
 | PIAC-002 | createAccount | U-ACC-01 |
 | PIAC-003 | createAccount | U-ACC-01 |
@@ -491,6 +526,10 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 | PIAC-019 | getAccounts | U-ACC-07 |
 | PIAC-020 | getAccounts | U-ACC-07 |
 | PIAC-021 | getAccounts | U-ACC-07 |
+| PIAC-026 | createAccount | U-ACC-01 |
+| PIAC-028 | deleteAccount | U-ACC-04 |
+| PIAC-029 | restoreAccount | U-ACC-05 |
+| PIAC-030 | watchAccount | U-ACC-06 |
 | PICO-001 | createContact | U-CON-01 |
 | PICO-002 | createContact | U-CON-01 |
 | PICO-003 | createContact | U-CON-01 |
@@ -505,6 +544,9 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 | PICO-012 | deleteContact | U-CON-04 |
 | PICO-013 | getContactsByAccountId | U-CON-05 |
 | PICO-014 | getContactsByAccountId | U-CON-05 |
+| PICO-015 | createContact | U-CON-01 |
+| PICO-017 | createContact | U-CON-01 |
+| PICO-018 | restoreContact | U-CON-04 |
 | PILE-001 | createLead | U-LEA-01 |
 | PILE-002 | createLead | U-LEA-01 |
 | PILE-003 | createLead | U-LEA-01 |
@@ -523,6 +565,9 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 | PILE-016 | convertTarget | U-LEA-05 |
 | PILE-017 | getLeads | U-LEA-06 |
 | PILE-018 | getLeads | U-LEA-06 |
+| PILE-020 | createLead | U-LEA-01 |
+| PILE-021 | convertTarget | U-LEA-05 |
+| PILE-022 | convertTarget | U-LEA-05 |
 | PIOP-001 | createOpportunity | U-OPP-01 |
 | PIOP-002 | createOpportunity | U-OPP-01 |
 | PIOP-003 | createOpportunity | U-OPP-01 |
@@ -551,6 +596,10 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 | PICT-011 | deleteContract | U-CON-04 |
 | PICT-012 | deleteContract | U-CON-04 |
 | PICT-013 | deleteContract | U-CON-04 |
+| PICT-014 | createNewContract | U-CON-01 |
+| PICT-015 | createNewContract | U-CON-01 |
+| PICT-016 | createNewContract | U-CON-01 |
+| PICT-017 | createNewContract | U-CON-01 |
 | PIACT-001 | createActivity | U-ACT-01 |
 | PIACT-002 | createActivity | U-ACT-01 |
 | PIACT-003 | createActivity | U-ACT-01 |
@@ -566,6 +615,7 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 | PIACT-013 | getActivitiesByEntity | U-ACT-02 |
 | PIACT-014 | deleteActivity | U-ACT-02 |
 | PIACT-015 | deleteActivity | U-ACT-02 |
+| PIACT-019 | createActivity | U-ACT-01 |
 | PIAL-001 | writeAuditLog | U-AUD-01 |
 | PIAL-002 | writeAuditLog | U-AUD-02 |
 | PIAL-003 | getAuditLogByEntity | U-AUD-03 |
@@ -574,41 +624,45 @@ Verifica que el patrón transversal de borrado lógico y restauración opere cor
 | PISD-002 | getAccounts | transversal |
 | PISD-003 | restoreAccount | transversal |
 | PISD-004 | getAccounts | transversal |
+| PIPR-004 | assignProduct | — |
+| PIPR-005 | assignProduct | — |
 
 ## 6.2 Trazabilidad inversa (cobertura de Server Actions)
 
 | Server Action | Casos de integración que la cubren |
 |---|---|
-| createAccount | PIAC-001, PIAC-002, PIAC-003, PIAC-004 |
+| createAccount | PIAC-001, PIAC-002, PIAC-003, PIAC-004, PIAC-026 |
 | getAccountById | PIAC-005, PIAC-006, PIAC-007 |
 | updateAccount | PIAC-008, PIAC-009 |
-| deleteAccount | PIAC-010, PIAC-011, PIAC-012, PISD-001 |
-| restoreAccount | PIAC-013, PIAC-014, PIAC-015, PIAC-016, PISD-003 |
-| watchAccount, unwatchAccount | PIAC-017, PIAC-018 |
+| deleteAccount | PIAC-010, PIAC-011, PIAC-012, PIAC-028, PISD-001 |
+| restoreAccount | PIAC-013, PIAC-014, PIAC-015, PIAC-016, PIAC-029, PISD-003 |
+| watchAccount, unwatchAccount | PIAC-017, PIAC-018, PIAC-030 |
 | getAccounts | PIAC-019, PIAC-020, PIAC-021, PISD-002, PISD-004 |
-| createContact | PICO-001, PICO-002, PICO-003, PICO-004 |
+| createContact | PICO-001, PICO-002, PICO-003, PICO-004, PICO-015, PICO-017 |
 | getContact | PICO-005, PICO-006, PICO-007 |
 | updateContact | PICO-008, PICO-009 |
 | deleteContact | PICO-010, PICO-011, PICO-012 |
+| restoreContact | PICO-018 |
 | getContactsByAccountId | PICO-013, PICO-014 |
-| createLead | PILE-001, PILE-002, PILE-003, PILE-004 |
+| createLead | PILE-001, PILE-002, PILE-003, PILE-004, PILE-020 |
 | getLead | PILE-005, PILE-006, PILE-007 |
 | updateLead | PILE-008, PILE-009 |
 | deleteLead | PILE-010, PILE-011, PILE-012 |
-| convertTarget | PILE-013, PILE-014, PILE-015, PILE-016 |
+| convertTarget | PILE-013, PILE-014, PILE-015, PILE-016, PILE-021, PILE-022 |
 | getLeads | PILE-017, PILE-018 |
 | createOpportunity | PIOP-001, PIOP-002, PIOP-003, PIOP-004 |
 | getOpportunity | PIOP-005, PIOP-006, PIOP-007 |
 | updateOpportunity | PIOP-008, PIOP-009, PIOP-010, PIOP-011, PIOP-012, PIOP-013, PIOP-014, PIOP-015 |
-| createNewContract | PICT-001, PICT-002 |
+| createNewContract | PICT-001, PICT-002, PICT-014, PICT-015, PICT-016, PICT-017 |
 | getContract | PICT-003, PICT-004, PICT-005 |
 | updateContract | PICT-006, PICT-007 |
 | addContractLineItem | PICT-008, PICT-009, PICT-010 |
 | deleteContract | PICT-011, PICT-012, PICT-013 |
-| createActivity | PIACT-001, PIACT-002, PIACT-003, PIACT-004 |
+| createActivity | PIACT-001, PIACT-002, PIACT-003, PIACT-004, PIACT-019 |
 | getActivitiesByEntity | PIACT-005, PIACT-006, PIACT-007, PIACT-012, PIACT-013 |
 | updateActivity | PIACT-008, PIACT-009, PIACT-010, PIACT-011 |
 | deleteActivity | PIACT-014, PIACT-015 |
+| assignProduct | PIPR-004, PIPR-005 |
 | writeAuditLog | PIAL-001, PIAL-002 y todos los updates y deletes |
 | diffObjects | PIAL-002 |
 | getAuditLogByEntity | PIAL-003 |
@@ -642,7 +696,7 @@ Severidad total: 12 riesgos. Ninguno alcanza el rango crítico (≥20). Uno se c
 
 La suite se considera completa cuando se cumplen las siguientes condiciones:
 
-- Cobertura: los 119 casos planeados están escritos y se ejecutan al menos una vez.
+- Cobertura: los 130 casos implementados están escritos y se ejecutan al menos una vez.
 - Tasa de éxito mínima: igual o superior al 90% de casos en estado Pasa en la primera ejecución.
 - Casos críticos sin fallas: los cinco casos marcados como críticos, que son PIA-006, PIAC-001, PILE-013, PIACT-003 y PIAL-002, deben pasar siempre.
 - Cero defectos críticos abiertos: cualquier defecto que rompa una Server Action (HTTP 500, fallo de transacción o pérdida de datos) debe estar corregido antes de cerrar la suite.
