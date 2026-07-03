@@ -1,5 +1,4 @@
-# Plan de Pruebas de Sistema — NextCRM (Módulo CRM)
-
+# Plan de Pruebas de Sistema
 > **Equipo:** Pseudoxyops perpulchra
 > **Proyecto:** NextCRM · CRM open-source sobre Next.js 16 / React 19 / TypeScript / Prisma 7 / PostgreSQL
 > **Alcance:** pruebas de sistema (E2E) del CRM básico del fork. Verificación del comportamiento completo del sistema desde la perspectiva del usuario, ejecutando flujos de principio a fin en navegador real contra la aplicación desplegada. Quedan fuera las pruebas unitarias, de integración, funcionales manuales y de aceptación, así como los demás módulos del producto y funciones avanzadas del CRM.
