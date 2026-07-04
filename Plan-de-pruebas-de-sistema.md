@@ -85,15 +85,19 @@ El CRM básico considerado es el mismo que en los planes anteriores: Cuentas, Co
 
 Entidades CRM con CRUD completo:
 
-- Cuentas, Contactos, Leads, Oportunidades, Contratos, Products, Targets, Target Lists, Tareas.
+- Cuentas, Contactos, Leads, Oportunidades, Contratos, Targets.
+
+Alcance reducido (create, delete y validaciones):
+
+- Products, Tasks, Target Lists.
 
 Capas transversales:
 
 - Actividades, auditoría, borrado lógico, control de acceso por rol.
 
-Flujo entre módulos:
+Flujos entre módulos:
 
-- Ciclo de venta completo: cuenta → contacto → producto → oportunidad → contrato.
+- 15 tests de ciclo de venta completo (e2e-full-001 a e2e-full-015).
 
 ### 2.2. Elementos de prueba
 
@@ -189,10 +193,10 @@ Se identifican los riesgos del proyecto y se determina la severidad como probabi
 | 4 | Dependencia de la aplicación desplegada: si el servidor no responde, todas las pruebas fallan | 3 | 5 | 15 | Verificar salud del servidor antes de ejecutar; configurar `webServer` en `playwright.config.ts` para entorno local; usar `retries` en CI. |
 | 5 | Autenticación OTP como cuello de botella: el flujo de OTP puede fallar por rate limiting o latencia del proveedor de email | 3 | 4 | 12 | Usar storage state reutilizado (`tests/e2e/.auth/user.json`); minimizar re-autenticaciones; tener fallback manual. |
 | 6 | Datos de prueba contaminan la BD: tests que crean registros pueden afectar otros tests si no hay limpieza adecuada | 3 | 4 | 12 | Usar datos únicos por test (`unique()`); implementar limpieza post-test o BD efímera; aislar por usuario de prueba. |
-| 7 | Cobertura incompleta de journeys críticos: faltan tests para flujos importantes como conversión de lead o ciclos de venta | 3 | 4 | 12 | Priorizar journeys de mayor impacto; mapear journeys críticos contra entidades; crear tests para flujos entre módulos. |
+| 7 | Cobertura reducida en módulos menores: Tasks (2 tests), Activities (2 tests), Target Lists (2 tests) podrían beneficiarse de tests adicionales | 3 | 3 | 9 | Considerar tests adicionales en iteraciones futuras para estas entidades. |
 | 8 | Roles y permisos no cubiertos: el control de acceso no se prueba con todos los roles relevantes | 3 | 3 | 9 | Implementar fixtures de roles (`fixtures/roles.ts`); crear tests para permisos por entidad y operación. |
-| 9 | Ausencia de tests en entidades con tests pendientes: oportunidades y account-products tienen tests sin implementar | 3 | 3 | 9 | Completar implementación de tests pendientes en iteraciones sucesivas. |
-| 10 | Curva de aprendizaje del equipo en Playwright y Page Object Model | 3 | 3 | 9 | Sesión de inducción (sección 7.3) y patrones de prueba compartidos. |
+| 9 | Ausencia de tests en entidades con tests pendientes: el módulo Account-Products fue removido del alcance | 2 | 2 | 4 | Account-Products eliminado del suite. No aplica. |
+| 10 | Curva de aprendizaje del equipo en Playwright y Page Object Model | 2 | 2 | 4 | Suite implementada y funcionando. Patrones documentados en la sección 7.3. |
 | 11 | Expansión de alcance hacia módulos no CRM | 2 | 3 | 6 | Mantener el alcance estrictamente en el CRM básico. |
 
 ---
@@ -203,11 +207,11 @@ Se identifican los riesgos del proyecto y se determina la severidad como probabi
 
 Enfoque ascendente: CRUD individual, validaciones, borrado lógico, flujos entre módulos, control de acceso.
 
-Entidades CRM con CRUD completo, validaciones y borrado lógico: Cuentas, Contactos, Leads, Oportunidades, Contratos, Productos y Targets. Contactos adiciona verificación de vínculo con cuenta. Target Lists y Tareas tienen alcance reducido (crear, eliminar y validaciones).
+Entidades CRM con CRUD completo, validaciones y borrado lógico: Cuentas, Contactos, Leads, Oportunidades, Contratos y Targets. Products y Tasks tienen alcance reducido (create, delete y validaciones). Target Lists tiene alcance reducido (create y delete).
 
-Capas transversales: actividades (creación desde entidad y verificación en feed), auditoría (registro al crear o modificar), borrado lógico (exclusión de listas) y control de acceso por rol (admin, manager, user).
+Capas transversales: actividades (creación desde entidad y verificación en feed, 2 tests), auditoría (registro al crear entidades, 2 tests), borrado lógico (exclusión de listas) y control de acceso por rol (admin, manager, user, 6 tests).
 
-Flujo entre módulos: ciclo de venta completo (cuenta → contacto → producto → oportunidad → contrato).
+Flujos entre módulos: 15 tests de ciclo de venta completo que cubren conversión de leads, pipelines, permisos multi-rol, borrado en cascada, reportes de ventas y lifecycle de entidades (e2e-full-001 a e2e-full-015).
 
 ### 5.2. Entregables de prueba
 
