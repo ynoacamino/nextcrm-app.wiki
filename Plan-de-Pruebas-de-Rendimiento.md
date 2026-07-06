@@ -35,14 +35,9 @@
 - [6. Actividades y estimaciones de prueba](#6-actividades-y-estimaciones-de-prueba)
 - [7. Personal](#7-personal)
   - [7.1. Roles y responsabilidades RACI](#71-roles-y-responsabilidades-raci)
-  - [7.2. Necesidades de contratación](#72-necesidades-de-contratación)
-  - [7.3. Necesidades de entrenamiento](#73-necesidades-de-entrenamiento)
+  - [7.2. Necesidades de entrenamiento](#73-necesidades-de-entrenamiento)
 - [8. Cronograma](#8-cronograma)
-- [9. Anexos](#9-anexos)
-  - [Anexo A: Configuración de infraestructura recomendada](#anexo-a-configuración-de-infraestructura-recomendada)
-  - [Anexo B: Ejemplo de script k6](#anexo-b-ejemplo-de-script-k6)
-  - [Anexo C: Umbrales de aceptación (SLA)](#anexo-c-umbrales-de-aceptación-sla)
-  - [Anexo D: Herramientas de monitoreo recomendadas](#anexo-d-herramientas-de-monitoreo-recomendadas)
+
 ---
 
 ## 1. Introducción
@@ -105,11 +100,6 @@ Las pruebas se centran en los puntos críticos del CRM básico:
 | Herramienta | Función | Justificación |
 |-------------|---------|---------------|
 | **k6** | Pruebas de carga, estrés y pico | Open-source, integración con CI/CD, scripting en JS, ligera y eficiente. |
-| **Artillery** | Pruebas de carga y resistencia | Alternativa para validar resultados. |
-| **Lighthouse / PageSpeed Insights** | Rendimiento frontend y Core Web Vitals | Evaluación de la experiencia de usuario en el navegador. |
-| **New Relic / DataDog** | Monitoreo de rendimiento en producción (opcional) | Observabilidad avanzada durante pruebas. |
-| **pg_stat_statements** | Análisis de consultas PostgreSQL | Identificación de queries lentas. |
-| **Prisma Studio / Explain** | Análisis de consultas generadas por Prisma | Optimización de acceso a datos. |
 
 ---
 
@@ -150,21 +140,13 @@ Las pruebas de rendimiento se ejecutarán sobre:
    - `createContract`, `updateContract`
    - `createActivity` (con vínculos)
 
-2. **API Routes internas:**
-   - `/api/accounts` (GET, POST, PUT, DELETE)
-   - `/api/contacts` (GET, POST, PUT, DELETE)
-   - `/api/leads` (GET, POST, PUT, DELETE)
-   - `/api/opportunities` (GET, POST, PUT, DELETE)
-   - `/api/contracts` (GET, POST, PUT, DELETE)
-   - `/api/activities` (GET, POST)
-
-3. **Consultas de listado/paginación:**
+2. **Consultas de listado/paginación:**
    - Listado de cuentas con filtros
    - Listado de contactos con filtros y ordenación
    - Listado de oportunidades con filtros por etapa
    - Búsqueda de leads por nombre/email
 
-4. **Renderizado de páginas:**
+3. **Renderizado de páginas:**
    - Página de dashboard con resúmenes
    - Página de listado de cuentas
    - Página de detalle de entidad
@@ -228,25 +210,24 @@ Las pruebas de rendimiento se ejecutarán sobre:
 
 ## 3. Comunicación de las pruebas
 
-**Objetivo:** asegurar que todo el equipo esté informado del avance de las pruebas de rendimiento, hallazgos críticos y acciones correctivas.
+### Objetivo
+
+Garantizar la trazabilidad del proceso de pruebas, la visibilidad del estado de ejecución y la gestión oportuna de los riesgos asociados al rendimiento del sistema.
 
 ### Protocolo de comunicación
 
 | Punto de comunicación | Propósito | Frecuencia | Medios | Responsable | Audiencia |
 |----------------------|-----------|------------|--------|-------------|-----------|
-| Reunión de inicio | Establecer objetivos y plan de pruebas | Una vez (inicio) | Videollamada | Test Lead | Todo el equipo |
-| Revisión de métricas | Análisis de resultados preliminares | Diario | Dashboard + chat | Performance Architect | Test Lead + DevOps |
-| Reporte de hallazgos | Detección de cuellos de botella | A demanda | GitHub Issues + chat | Test Analyst | Test Lead + Equipo dev |
-| Revisión de avances | Estado de pruebas y bloqueos | Semanal | Videollamada + repositorio | Test Lead | Todo el equipo |
-| Revisión de umbrales | Ajuste de SLAs y objetivos | Periódica | Repositorio + videollamada | Performance Architect | Todo el equipo |
-| Informe final | Resultados y recomendaciones | Fin de ciclo | Documento + presentación | Test Lead | Stakeholders |
+| Reunión de inicio | Definir objetivos, alcance y criterios de evaluación | Una vez | Videollamada | Test Lead | Todo el equipo |
+| Seguimiento de avance | Revisar el estado de las pruebas y los hallazgos preliminares | Periódica | Reporte + chat | Test Analyst | Test Lead + equipo de desarrollo |
+| Registro de hallazgos | Identificar problemas de rendimiento y sus impactos | A demanda | GitHub Issues | Test Analyst | Test Lead + equipo de desarrollo |
+| Reunión de cierre | Presentar resultados, observaciones y recomendaciones | Al finalizar | Videollamada o documento | Test Lead | Todo el equipo |
 
 ### Gestión de hallazgos
 
-- Los problemas de rendimiento se registran como issues en GitHub, etiquetados como `performance`, con severidad y prioridad
-- Se utiliza un dashboard (Grafana/Kibana) para visualización en tiempo real de métricas
-- Se establece un canal de comunicación dedicado para alertas críticas (ej: Slack/Discord)
-
+- Los problemas de rendimiento se registran como issues en GitHub.
+- Se clasifican según prioridad y severidad.
+- Se comparte el estado de los hallazgos con el equipo para priorizar las acciones correctivas.
 ---
 
 ## 4. Registro de riesgos
@@ -322,36 +303,14 @@ Se identifican los riesgos del proyecto de pruebas de rendimiento:
 | SOAK-01 | Carga sostenida de 30 VU | 30 VU | 4 horas | Sin degradación > 10% en tiempo respuesta |
 | SOAK-02 | Operaciones CRUD constantes | 20 VU | 8 horas | Memoria estable, sin fugas |
 
-#### 5.1.5. Pruebas de Escalabilidad (Scalability Testing)
 
-**Objetivo:** verificar que el sistema escala adecuadamente al aumentar recursos.
-
-**Escenarios:**
-
-| ID | Escenario | Configuración | Métricas Objetivo |
-|----|-----------|---------------|-------------------|
-| SCALE-01 | Escalado vertical (más CPU/RAM) | 2x, 4x recursos | Rendimiento lineal o mejor |
-| SCALE-02 | Escalado horizontal (más réplicas) | 2, 4 réplicas | Distribución de carga equilibrada |
-
-#### 5.1.6. Pruebas de Rendimiento Frontend
-
-**Objetivo:** evaluar la experiencia de usuario desde el navegador.
-
-**Escenarios:**
-
-| ID | Escenario | Herramienta | Métricas Objetivo |
-|----|-----------|-------------|-------------------|
-| FE-01 | Carga de página de listado | Lighthouse | LCP < 2.5s, FID < 100ms, CLS < 0.1 |
-| FE-02 | Interacción con tabla de datos | Lighthouse | TTI < 3s |
-| FE-03 | Navegación entre páginas | Performance API | Tiempo de navegación < 200ms |
-| FE-04 | Rendimiento con 1000+ filas | RUM (Real User Monitoring) | Scroll suave, sin bloqueos |
 
 ### 5.2. Entregables de prueba
 
 | Entregable | Descripción |
 |------------|-------------|
 | **Plan de pruebas de rendimiento** | Este documento. |
-| **Scripts de pruebas (k6/Artillery)** | Código ejecutable para cada escenario de prueba. |
+| **Scripts de pruebas (k6)** | Código ejecutable para cada escenario de prueba. |
 | **Informe de resultados** | Dashboard con métricas, gráficos y análisis. |
 | **Informe de cuellos de botella** | Identificación de componentes limitantes. |
 | **Recomendaciones de optimización** | Sugerencias de mejora de rendimiento. |
@@ -368,7 +327,6 @@ Se identifican los riesgos del proyecto de pruebas de rendimiento:
 | **Análisis de colas** | Identificar cuellos de botella en conexiones de DB. |
 | **Pruebas incrementales** | Aumentar carga gradualmente para identificar umbrales. |
 | **Pruebas A/B de configuración** | Comparar rendimiento con diferentes configuraciones. |
-| **Análisis de consultas (EXPLAIN)** | Evaluar eficiencia de consultas SQL generadas por Prisma. |
 | **Monitoreo distribuido** | Correlacionar métricas de diferentes capas. |
 | **Pruebas de fault injection** | Evaluar comportamiento ante fallos de componentes. |
 
@@ -448,13 +406,9 @@ Las pruebas de rendimiento se consideran finalizadas cuando:
 | Herramienta | Función | Versión/Configuración |
 |-------------|---------|----------------------|
 | **k6** | Pruebas de carga, estrés y pico | v0.43+ (open-source) |
-| **Artillery** | Pruebas de resistencia (alternativa) | v2.0+ |
 | **Grafana + Prometheus** | Monitoreo y visualización de métricas | Última versión |
-| **Lighthouse (CLI)** | Análisis de rendimiento frontend | v11.0+ |
 | **pg_stat_statements** | Análisis de consultas PostgreSQL | Extension habilitada |
-| **Prisma Studio** | Exploración de datos y análisis de queries | v5.0+ |
 | **New Relic (opcional)** | Monitoreo avanzado en producción | - |
-| **Apache JMeter** | Plan B para pruebas complejas | v5.6+ |
 | **Docker Compose** | Orquestación del entorno de pruebas | v2.0+ |
 
 ### 5.7. Re-testing y regresión
@@ -548,11 +502,8 @@ Las pruebas se reanudan cuando:
 
 **R = Responsable, A = Aprobador, C = Consultado, I = Informado**
 
-### 7.2. Necesidades de contratación
 
-El equipo actual cuenta con los perfiles necesarios para ejecutar el plan de pruebas de rendimiento. No se requiere contratación adicional.
-
-### 7.3. Necesidades de entrenamiento
+### 7.2. Necesidades de entrenamiento
 
 | Tema | Duración | Audiencia | Proveedor |
 |------|----------|-----------|-----------|
@@ -585,105 +536,6 @@ El equipo actual cuenta con los perfiles necesarios para ejecutar el plan de pru
 
 ---
 
-## 9. Anexos
-
-### Anexo A: Configuración de infraestructura recomendada
-
-**Para pruebas de carga (50-100 VU):**
-- 2 instancias de Next.js (2 vCPU, 4GB RAM cada una)
-- 1 instancia de PostgreSQL (4 vCPU, 8GB RAM)
-- Load balancer (NGINX o equivalente)
-
-**Para pruebas de estrés (100-200+ VU):**
-- 4 instancias de Next.js (4 vCPU, 8GB RAM cada una)
-- 2 instancias de PostgreSQL en réplica (4 vCPU, 16GB RAM cada una)
-- Load balancer con health checks
-
-### Anexo B: Ejemplo de script k6
-
-```javascript
-import http from 'k6/http';
-import { check, sleep } from 'k6';
-
-// Configuración de la prueba
-export const options = {
-  stages: [
-    { duration: '2m', target: 20 },  // Ramp-up
-    { duration: '5m', target: 20 },  // Carga estable
-    { duration: '2m', target: 50 },  // Ramp-up a pico
-    { duration: '5m', target: 50 },  // Pico
-    { duration: '2m', target: 0 },   // Ramp-down
-  ],
-  thresholds: {
-    http_req_duration: ['p(95)<500'], // 95% de peticiones < 500ms
-    http_req_failed: ['rate<0.01'],   // < 1% de errores
-  },
-};
-
-// Datos de prueba
-const authToken = 'mock-token';
-const baseUrl = 'http://nextcrm-staging.local';
-
-export default function () {
-  // Listar cuentas
-  const res = http.get(`${baseUrl}/api/accounts?page=1&limit=20`, {
-    headers: { Authorization: `Bearer ${authToken}` },
-  });
-
-  check(res, {
-    'status is 200': (r) => r.status === 200,
-    'response time < 500ms': (r) => r.timings.duration < 500,
-  });
-
-  // Crear contacto
-  const payload = JSON.stringify({
-    name: `Test Contact ${Date.now()}`,
-    email: `test${Date.now()}@example.com`,
-    accountId: 'mock-account-id',
-  });
-
-  const createRes = http.post(`${baseUrl}/api/contacts`, payload, {
-    headers: {
-      Authorization: `Bearer ${authToken}`,
-      'Content-Type': 'application/json',
-    },
-  });
-
-  check(createRes, {
-    'create status is 201': (r) => r.status === 201,
-  });
-
-  sleep(1);
-}
-
-```
-
-## Anexo C: Umbrales de aceptación (SLA)
-
-| Operación | Tiempo de respuesta (p95) | Tasa de éxito | Throughput mínimo |
-|-----------|---------------------------|---------------|-------------------|
-| Listado de entidades | < 1s | 99.5% | 50 RPS |
-| Creación/Edición | < 1.5s | 99.5% | 20 RPS |
-| Eliminación (soft delete) | < 1s | 99.9% | 30 RPS |
-| Conversión de Lead | < 2s | 99% | 10 RPS |
-| Dashboard | < 1s | 99% | 15 RPS |
-| Búsqueda/Filtrado | < 1.5s | 99% | 25 RPS |
-
----
-
-## Anexo D: Herramientas de monitoreo recomendadas
-
-| Herramienta | Componente monitoreado | Dashboard recomendado |
-|-------------|----------------------|----------------------|
-| Prometheus | Métricas del sistema (CPU, memoria, red) | Node Exporter |
-| Grafana | Visualización de métricas | Kubernetes/Node/Monitoring |
-| pg_stat_statements | Consultas PostgreSQL | Query performance |
-| Next.js Built-in Metrics | Tiempos de renderizado | /api/metrics |
-| New Relic APM | Tracing distribuido | APM Dashboard |
-| Lighthouse CI | Métricas frontend | CI/CD report |
-
----
-
 ## Aprobación
 
 | Rol | Nombre | Firma | Fecha |
@@ -694,6 +546,6 @@ export default function () {
 
 ---
 
-**Versión:** 1.0  
-**Fecha de última actualización:** 03/06/2026  
+**Versión:** 2.0  
+**Fecha de última actualización:** 05/06/2026  
 **Próxima revisión:** Según avance del proyecto
