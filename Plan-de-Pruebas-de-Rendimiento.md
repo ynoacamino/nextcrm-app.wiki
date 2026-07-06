@@ -97,9 +97,13 @@ Las pruebas se centran en los puntos críticos del CRM básico:
 
 ### 1.4. Herramientas de pruebas de rendimiento
 
+### 1.4. Herramientas de pruebas de rendimiento
+
 | Herramienta | Función | Justificación |
-|-------------|---------|---------------|
-| **k6** | Pruebas de carga, estrés y pico | Open-source, integración con CI/CD, scripting en JS, ligera y eficiente. |
+|-------------|----------|---------------|
+| **k6** | Pruebas de carga, estrés y pico. | Open-source, integración con CI/CD, scripting en JavaScript, ligera y eficiente. |
+| **Prometheus** | Recolección de métricas de infraestructura y aplicación. | Permite almacenar métricas de CPU, memoria, red, disco, peticiones y errores para monitoreo continuo. |
+| **Grafana** | Visualización y análisis de métricas en dashboards. | Facilita la interpretación gráfica de métricas recolectadas por Prometheus durante las pruebas de rendimiento. |
 
 ---
 
@@ -236,18 +240,15 @@ Se identifican los riesgos del proyecto de pruebas de rendimiento:
 
 | N° | Riesgo | Prob. (1-5) | Impacto (1-5) | Severidad | Plan de mitigación |
 |----|--------|-------------|---------------|-----------|-------------------|
-| 1 | Entorno de pruebas no replicado a producción | 3 | 5 | 15 | Validar configuración de infraestructura antes de empezar; documentar diferencias |
-| 2 | Volumen de datos insuficiente para pruebas realistas | 3 | 5 | 15 | Generar datos sintéticos masivos con fábricas; mínimo 10k registros por tabla |
-| 3 | Interferencia con otros equipos en el entorno compartido | 3 | 4 | 12 | Programar pruebas en horarios de baja actividad; reservar entorno exclusivo |
-| 4 | Inconsistencia en resultados por variabilidad de red | 3 | 3 | 9 | Ejecutar múltiples iteraciones; usar estadísticas (p95, p99) para reducir ruido |
-| 5 | Cuellos de botella no detectados por falta de monitoreo | 2 | 5 | 10 | Configurar monitoreo completo antes de las pruebas; incluir métricas de DB |
-| 6 | Pruebas de estrés que afectan disponibilidad del entorno | 3 | 4 | 12 | Ejecutar en entorno aislado; establecer límites de carga gradual |
-| 7 | Mocks de autenticación que no reflejan comportamiento real | 3 | 3 | 9 | Simular diferentes roles y permisos; validar overhead de autenticación |
-| 8 | Limitaciones de herramientas (k6 no soporta pruebas de UI) | 2 | 3 | 6 | Complementar con Lighthouse para métricas frontend |
-| 9 | Fugas de memoria no detectadas en pruebas cortas | 3 | 4 | 12 | Incluir pruebas de resistencia (soak) de mínimo 4 horas |
-| 10 | Resultados no accionables por falta de trazabilidad | 3 | 4 | 12 | Implementar tracing (OpenTelemetry) para correlacionar métricas |
-| 11 | Costo de infraestructura para pruebas a gran escala | 3 | 3 | 9 | Optimizar recursos: usar instancias spot, escalado automático |
-| 12 | Cambios en código durante ejecución de pruebas largas | 4 | 3 | 12 | Congelar código en rama estable durante ejecución de soak tests |
+|1 | Entorno de pruebas diferente al de producción | 3 | 5 | 15 | Validar la configuración del entorno antes de ejecutar las pruebas.|
+|2 | Datos de prueba insuficientes | 3 | 5 | 15 | Generar un volumen representativo de datos antes de iniciar las pruebas.|
+|3 | Interferencia con otras ejecuciones | 3 | 4 | 12 | Ejecutar las pruebas en horarios de baja actividad o en un entorno exclusivo.|
+|4 | Variabilidad de la red | 3 | 3 | 9 | Ejecutar varias iteraciones y analizar p95 y p99.|
+|5 | Falta de monitoreo de recursos | 2 | 5 | 10 | Configurar Prometheus y Grafana antes de las pruebas.|
+|6 | Saturación del entorno durante pruebas de estrés | 3 | 4 | 12 | Incrementar la carga de forma gradual y monitorear continuamente.|
+|7 | Fugas de memoria no detectadas | 3 | 4 | 12 | Ejecutar pruebas de resistencia (Soak).|
+| 8 | Configuración incorrecta de herramientas de monitoreo | 2 | 4 | 8 | Verificar la configuración de k6, Prometheus y Grafana antes de ejecutar las pruebas |
+|9 | Cambios en el código durante la ejecución | 4 | 3 | 12 | Congelar la versión del sistema durante las pruebas.|
 
 ---
 
@@ -364,21 +365,10 @@ Las pruebas de rendimiento se consideran finalizadas cuando:
 
 | Métrica | Descripción | Umbral | Herramienta |
 |---------|-------------|--------|-------------|
-| CPU Usage | Uso de CPU por instancia | < 70% | Prometheus/Node exporter |
-| Memory Usage | Uso de memoria RAM | < 80% | Prometheus/Node exporter |
-| DB Connections | Conexiones activas a PostgreSQL | < 80% del límite | pg_stat_activity |
-| DB Query Time | Tiempo de ejecución de queries | < 100ms | pg_stat_statements |
-| Network I/O | Ancho de banda utilizado | < 70% del límite | Grafana/Netdata |
+| CPU Usage | Uso de CPU por instancia | < 70% | Prometheus |
+| Memory Usage | Uso de memoria RAM | < 80% | Prometheus |
+| Network I/O | Ancho de banda utilizado | < 70% del límite | Grafana |
 
-#### Métricas de experiencia de usuario (Frontend)
-
-| Métrica | Descripción | Umbral | Herramienta |
-|---------|-------------|--------|-------------|
-| LCP | Largest Contentful Paint | < 2.5s | Lighthouse |
-| FID | First Input Delay | < 100ms | Lighthouse |
-| CLS | Cumulative Layout Shift | < 0.1 | Lighthouse |
-| TTI | Time to Interactive | < 3s | Lighthouse |
-| FCP | First Contentful Paint | < 1.8s | Lighthouse |
 
 ### 5.6. Requisitos del entorno de pruebas
 
@@ -467,11 +457,10 @@ Las pruebas se reanudan cuando:
 | **P6** | Pruebas de estrés (STRESS) | Ejecución de escenarios de estrés y análisis | 1.5 | Test Analyst + Performance Architect |
 | **P7** | Pruebas de pico (SPIKE) | Ejecución de escenarios de pico | 0.5 | Test Analyst |
 | **P8** | Pruebas de resistencia (SOAK) | Ejecución prolongada (4-8 horas) | 2 | Test Analyst + DevOps |
-| **P9** | Pruebas frontend | Lighthouse y análisis de experiencia de usuario | 1 | Test Analyst |
-| **P10** | Análisis de resultados | Identificación de cuellos de botella, análisis de DB | 2 | Performance Architect + DBA |
-| **P11** | Optimización iterativa | Aplicar optimizaciones y re-testing | 3 | Equipo de desarrollo |
-| **P12** | Informe final | Documentación de hallazgos y recomendaciones | 1.5 | Test Lead |
-| **P13** | Presentación de resultados | Revisión con stakeholders | 0.5 | Test Lead |
+| **P9** | Análisis de resultados | Identificación de cuellos de botella, análisis de DB | 2 | Performance Architect + DBA |
+| **P10** | Optimización iterativa | Aplicar optimizaciones y re-testing | 3 | Equipo de desarrollo |
+| **P11** | Informe final | Documentación de hallazgos y recomendaciones | 1.5 | Test Lead |
+| **P12** | Presentación de resultados | Revisión con stakeholders | 0.5 | Test Lead |
 
 **Estimación total:** 21 días hábiles (aproximadamente 4 semanas)
 
@@ -487,7 +476,7 @@ Las pruebas se reanudan cuando:
 | @ynoacamino | Performance Architect |
 | @Larcem | Test Analyst (scripts y ejecución) |
 | @SebasZ03 | Test Analyst (scripts y ejecución) |
-| @UJKMjuandi | Test Design / Automation (frontend) |
+| @UJKMjuandi | Test Automation |
 | @YoelLeon | DevOps / Infraestructura |
 
 ### Matriz RACI
@@ -510,7 +499,7 @@ Las pruebas se reanudan cuando:
 | **k6 avanzado** (scripts, métricas, integración CI) | 3 horas | Test Analysts | Performance Architect |
 | **Monitoreo con Prometheus/Grafana** | 2 horas | DevOps + Test Analysts | DevOps Lead |
 | **Análisis de consultas PostgreSQL** (EXPLAIN, pg_stat_statements) | 2 horas | Test Analysts + Devs | DBA |
-| **Pruebas de rendimiento con Lighthouse** | 1 hora | Test Design/Automation | Test Lead |
+
 
 ---
 
@@ -526,11 +515,10 @@ Las pruebas se reanudan cuando:
 | | P6. Pruebas de estrés | 09/06/26 | 10/06/26 | Performance Architect |
 | | P7. Pruebas de pico | 10/06/26 | 10/06/26 | Test Analyst |
 | | P8. Pruebas de resistencia | 10/06/26 | 11/06/26 | Test Analyst + DevOps |
-| | P9. Pruebas frontend | 11/06/26 | 11/06/26 | Test Design/Automation |
-| **Fase 3: Análisis** | P10. Análisis de resultados | 11/06/26 | 12/06/26 | Performance Architect + DBA |
-| **Fase 4: Optimización** | P11. Optimización iterativa | 12/06/26 | 14/06/26 | Equipo de desarrollo |
-| **Fase 5: Cierre** | P12. Informe final | 14/06/26 | 15/06/26 | Test Lead |
-| | P13. Presentación de resultados | 15/06/26 | 15/06/26 | Test Lead |
+| **Fase 3: Análisis** | P19. Análisis de resultados | 11/06/26 | 12/06/26 | Performance Architect + DBA |
+| **Fase 4: Optimización** | P10. Optimización iterativa | 12/06/26 | 14/06/26 | Equipo de desarrollo |
+| **Fase 5: Cierre** | P11. Informe final | 14/06/26 | 15/06/26 | Test Lead |
+| | P12. Presentación de resultados | 15/06/26 | 15/06/26 | Test Lead |
 
 **Nota:** Las fechas son estimadas y pueden ajustarse según la disponibilidad del equipo y la complejidad de los hallazgos.
 
