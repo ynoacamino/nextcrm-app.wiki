@@ -534,6 +534,6 @@ Las pruebas se reanudan cuando:
 
 ---
 
-**Versión:** 2.0  
-**Fecha de última actualización:** 05/06/2026  
+**Versión:** 3.0  
+**Fecha de última actualización:** 06/07/2026  
 **Próxima revisión:** Según avance del proyecto
