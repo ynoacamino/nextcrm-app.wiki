@@ -656,7 +656,7 @@ export default function () {
   sleep(1);
 }
 
-javascript```
+```
 
 ## Anexo C: Umbrales de aceptación (SLA)
 
