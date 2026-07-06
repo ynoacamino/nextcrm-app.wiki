@@ -654,9 +654,10 @@ export default function () {
   });
 
   sleep(1);
-};
+}
 
-// 
+```javascript
+
 ## Anexo C: Umbrales de aceptación (SLA)
 
 | Operación | Tiempo de respuesta (p95) | Tasa de éxito | Throughput mínimo |
