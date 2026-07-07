@@ -98,6 +98,10 @@ Cada identificador se numera correlativamente de 001 a NNN dentro de su prefijo.
 3. Diseño de Pruebas de Integración NextCRM
 4. README.md y documentación técnica del proyecto
 5. Documentación de k6, Prometheus, Grafana, PostgreSQL, Prisma
+6. Next.js — Data Security, "Overwriting encryption keys (advanced)": explica que `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` fija la clave de cifrado de Server Actions entre builds e instancias del servidor. https://nextjs.org/docs/app/guides/data-security#overwriting-encryption-keys-advanced
+7. vercel/next.js, Discussion #90140 — "How to configure deterministic IDs for Server Actions to allow external access?": confirma que el hash del header `Next-Action` es no determinístico por defecto y que la clave de cifrado fija es la vía soportada para estabilizarlo. https://github.com/vercel/next.js/discussions/90140
+8. vercel/next.js, Discussion #73098 — "Clarity on server actions action Ids changes in next.js 15": confirma que con `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` definida, el Next-Action ID se mantiene estable entre builds y servidores mientras no cambie el código de la acción. https://github.com/vercel/next.js/discussions/73098
+9. vercel/next.js, Discussion #68561 — "How to read nextjs server action function name and parameters in middleware?": documenta la rotación del hash del Next-Action ID en cada build cuando no se fija una clave de cifrado. https://github.com/vercel/next.js/discussions/68561
 
 ---
 
