@@ -139,8 +139,9 @@ Cada identificador se numera correlativamente de 001 a NNN dentro de su prefijo.
 1. Ejecutar `docker compose -f docker-compose.dev.yaml up -d`
 2. Ejecutar `pnpm exec prisma migrate deploy`
 3. Ejecutar el script de generación de datos masivos
-4. Configurar Prometheus y Grafana
-5. Validar conectividad de k6 con la aplicación
+4. Fijar `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` antes del build de staging (ver 4.5) para que los Next-Action ID no cambien entre despliegues
+5. Configurar Prometheus y Grafana
+6. Validar conectividad de k6 con la aplicación
 
 #### 3.4.2 Volumen de datos de prueba
 
@@ -219,6 +220,47 @@ Cada identificador se numera correlativamente de 001 a NNN dentro de su prefijo.
 - Conexiones activas
 - Consultas lentas (> 100ms)
 - Uso de CPU y memoria de PostgreSQL
+
+### 4.5 Estrategia de invocación de Server Actions desde k6
+
+**Problema:** las Server Actions de Next.js no exponen una URL propia por operación. Todas se invocan mediante POST a la misma URL de la página que las contiene, y se distinguen únicamente por el header `Next-Action`, cuyo valor es un hash cifrado. Por defecto, Next.js recalcula ese hash en cada build y lo varía entre instancias del servidor en despliegues self-hosted con múltiples réplicas. Esto significa que un ID capturado hoy puede dejar de funcionar en el siguiente despliegue, y que k6 no puede tratarlas como endpoints REST convencionales con URL fija. Las operaciones de solo lectura (listados, dashboard, detalle de entidad) no tienen este problema porque se resuelven en Server Components que responden a un GET normal.
+
+**Solución adoptada:** fijar la clave de cifrado de Server Actions mediante la variable de entorno `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` en el build del entorno de staging usado para las pruebas de rendimiento. Con la clave fija, el hash de cada Server Action se mantiene estable entre builds mientras no cambie el código fuente de la acción. El procedimiento es:
+
+1. Generar la clave una vez con `openssl rand -base64 32` y documentarla como parte de la configuración del entorno (sección 3.4).
+2. Compilar el build de staging con esa clave fija.
+3. Capturar cada Next-Action ID una sola vez, inspeccionando la pestaña de red del navegador mientras se ejecuta manualmente cada operación crítica del catálogo (sección 5).
+4. Mantener un mapa estático `action-ids.js` versionado junto a los scripts de k6, con la relación `nombreServerAction -> hash`.
+
+**Invocación en k6:**
+
+```javascript
+import http from 'k6/http';
+
+const ACTION_IDS = {
+  createContact: '00bd5986a758215cec60b60be7ccb39f644a494adf',
+  createAccount: '<hash capturado>',
+  // resto de Server Actions del catálogo
+};
+
+export default function (data) {
+  const res = http.post(
+    'https://staging.nextcrm.local/contacts',
+    JSON.stringify([{ name: `Test ${__VU}-${__ITER}`, email: `test${__VU}-${__ITER}@test.com` }]),
+    {
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8',
+        'Next-Action': ACTION_IDS.createContact,
+        Cookie: data.sessionCookie,
+      },
+    }
+  );
+}
+```
+
+**Riesgo residual:** si el equipo de desarrollo modifica el código de una Server Action durante el ciclo de pruebas, su hash cambia aunque la clave de cifrado sea fija (ver R-10 en la sección 7). Mitigación: recapturar los IDs afectados antes de cada ciclo y actualizar `action-ids.js`.
+
+**Alternativa descartada:** exponer cada Server Action detrás de una API Route dedicada solo para pruebas. Se descarta porque Next.js aplica sobre las Server Actions una capa adicional de deserialización y re-hidratación de argumentos que un Route Handler no replica, lo que sesgaría la medición del tiempo de respuesta real.
 
 ---
 
@@ -385,6 +427,7 @@ Cada identificador se numera correlativamente de 001 a NNN dentro de su prefijo.
 | R-07 | Fugas de memoria no detectadas | 3 | 4 | 12 | Pruebas de resistencia de 4-8 horas |
 | R-08 | Configuración incorrecta de herramientas | 2 | 4 | 8 | Verificar configuración pre-ejecución |
 | R-09 | Cambios en código durante pruebas | 4 | 3 | 12 | Congelar versión durante ejecución |
+| R-10 | El Next-Action ID de una Server Action cambia si se modifica su código fuente durante el ciclo de pruebas, incluso con la clave de cifrado fija | 3 | 4 | 12 | Recapturar el hash afectado y actualizar `action-ids.js` antes de reanudar la suite |
 
 ---
 
