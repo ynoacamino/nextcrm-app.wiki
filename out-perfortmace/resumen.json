@@ -1,0 +1,242 @@
+[
+  {
+    "id": "accounts-crud.load",
+    "kind": "PRLOAD",
+    "durationMs": 301030.326371,
+    "reqs": 5592,
+    "rps": 18.576201499074976,
+    "dur_avg": 73.92863292882693,
+    "dur_med": 55.922461999999996,
+    "dur_min": 9.612905,
+    "dur_p90": 127.68324600000012,
+    "dur_p95": 170.91785054999997,
+    "dur_p99": 331.3916993599995,
+    "dur_max": 844.42566,
+    "ttfb_med": 55.264915,
+    "ttfb_p95": 170.4364625999999,
+    "vus_max": 20,
+    "err_rate": 0,
+    "checks_rate": 100,
+    "checks_passes": 11178,
+    "checks_fails": 0,
+    "data_recv": 4841440,
+    "data_sent": 3394298,
+    "thresholds": [
+      [
+        "http_req_failed{op:read}",
+        "rate<0.005",
+        true
+      ],
+      [
+        "http_req_duration{op:write}",
+        "p(95)<800",
+        true
+      ],
+      [
+        "http_req_duration{op:write}",
+        "p(99)<1500",
+        true
+      ],
+      [
+        "checks",
+        "rate>0.99",
+        true
+      ],
+      [
+        "http_req_failed{op:write}",
+        "rate<0.005",
+        true
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(95)<500",
+        true
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(99)<1000",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "accounts-list.load",
+    "kind": "PRLOAD",
+    "durationMs": 312178.913382,
+    "reqs": 3819,
+    "rps": 12.23336950797459,
+    "dur_avg": 3832.583233908092,
+    "dur_med": 3712.817384,
+    "dur_min": 13.984891,
+    "dur_p90": 4801.430780400001,
+    "dur_p95": 5265.140985,
+    "dur_p99": 5993.0412128499975,
+    "dur_max": 6719.136894,
+    "ttfb_med": 487.65963750000003,
+    "ttfb_p95": 1176.65705725,
+    "vus_max": 50,
+    "err_rate": 0,
+    "checks_rate": 100,
+    "checks_passes": 7632,
+    "checks_fails": 0,
+    "data_recv": 480542610,
+    "data_sent": 955481,
+    "thresholds": [
+      [
+        "http_req_duration{op:read}",
+        "p(99)<1000",
+        false
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(95)<500",
+        false
+      ],
+      [
+        "checks",
+        "rate>0.99",
+        true
+      ],
+      [
+        "http_req_failed{op:read}",
+        "rate<0.005",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "accounts-list.soak",
+    "kind": "PRSOAK",
+    "durationMs": 7201831.583903,
+    "reqs": 67436,
+    "rps": 9.363729103403077,
+    "dur_avg": 2202.0160760050553,
+    "dur_med": 2161.9217275,
+    "dur_min": 7.689839,
+    "dur_p90": 2839.533316,
+    "dur_p95": 3133.204304,
+    "dur_p99": 3770.939142559995,
+    "dur_max": 4969.422427,
+    "ttfb_med": 672.951196,
+    "ttfb_p95": 940.5186799999998,
+    "vus_max": 30,
+    "err_rate": 0,
+    "checks_rate": 100,
+    "checks_passes": 134866,
+    "checks_fails": 0,
+    "data_recv": 8495976718,
+    "data_sent": 16454179,
+    "thresholds": [
+      [
+        "checks",
+        "rate>0.99",
+        true
+      ],
+      [
+        "http_req_failed{op:read}",
+        "rate<0.005",
+        true
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(95)<1000",
+        false
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(99)<1500",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "accounts-list.spike",
+    "kind": "PRSPIKE",
+    "durationMs": 360516.693922,
+    "reqs": 3503,
+    "rps": 9.716609685647166,
+    "dur_avg": 5770.154927691406,
+    "dur_med": 6928.514931,
+    "dur_min": 8.731544,
+    "dur_p90": 10630.364138600002,
+    "dur_p95": 11492.2732748,
+    "dur_p99": 13538.323274749991,
+    "dur_max": 14734.874625,
+    "ttfb_med": 918.826363,
+    "ttfb_p95": 2175.2551458499997,
+    "vus_max": 100,
+    "err_rate": 0,
+    "checks_rate": 100,
+    "checks_passes": 7000,
+    "checks_fails": 0,
+    "data_recv": 440774310,
+    "data_sent": 805527,
+    "thresholds": [
+      [
+        "http_req_failed{op:read}",
+        "rate<0.02",
+        true
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(99)<3000",
+        false
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(95)<2000",
+        false
+      ],
+      [
+        "checks",
+        "rate>0.99",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "accounts-list.stress",
+    "kind": "PRSTRESS",
+    "durationMs": 660223.819384,
+    "reqs": 8020,
+    "rps": 12.147395723290924,
+    "dur_avg": 10968.546694688568,
+    "dur_med": 12587.8944725,
+    "dur_min": 12.674957,
+    "dur_p90": 17128.0987078,
+    "dur_p95": 18425.372134549998,
+    "dur_p99": 19404.473273680003,
+    "dur_max": 21594.140025,
+    "ttfb_med": 1200.716366,
+    "ttfb_p95": 2126.929913,
+    "vus_max": 200,
+    "err_rate": 0,
+    "checks_rate": 100,
+    "checks_passes": 16034,
+    "checks_fails": 0,
+    "data_recv": 1010530155,
+    "data_sent": 1973693,
+    "thresholds": [
+      [
+        "http_req_duration{op:read}",
+        "p(95)<2000",
+        false
+      ],
+      [
+        "http_req_duration{op:read}",
+        "p(99)<3000",
+        false
+      ],
+      [
+        "checks",
+        "rate>0.99",
+        true
+      ],
+      [
+        "http_req_failed{op:read}",
+        "rate<0.02",
+        true
+      ]
+    ]
+  }
+]
