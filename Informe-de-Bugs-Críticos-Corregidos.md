@@ -276,6 +276,10 @@ revalidatePath("/[locale]/crm/opportunities", "page");
 revalidatePath("/[locale]/admin/audit-log", "page");
 ```
 
+Evidencia
+
+![BUG-005 Opportunities revalidatePath](images/bug-fixes/BUG-005-opportunities-revalidatepath.png)
+
 
 ### 4.6 Módulo: Opportunities — Schema Zod close_date no permitía null
 
@@ -319,6 +323,12 @@ cell: ({ row }) => {
 },
 ```
 
+Evidencia
+
+![BUG-006 Opportunities schema error](images/bug-fixes/BUG-006-opportunities-schema-error.png)
+
+![BUG-006 Opportunities schema pass](images/bug-fixes/BUG-006-opportunities-schema-pass.png)
+
 
 ### 4.7 Módulo: Opportunities — Page object con selectores incorrectos
 
@@ -354,6 +364,12 @@ this.budgetInput = page.getByRole("spinbutton", { name: /budget/i });
 this.descriptionInput = page.getByRole("textbox", { name: /description/i });
 ```
 
+Evidencia
+
+![BUG-007 Opportunity form tests skip](images/bug-fixes/BUG-007-BUG-008-opportunities-skip.png)
+
+![BUG-007 Opportunity form tests pass](images/bug-fixes/BUG-007-008-pass.png)
+
 
 ### 4.8 E2E Helper — randomCurrency generaba monedas inexistentes
 
@@ -384,6 +400,10 @@ export function randomCurrency(): string {
   return currencies[randomInt(0, currencies.length - 1)];
 }
 ```
+
+Evidencia
+
+Ver evidencia en la sección 4.7 (BUG-007): ambos defectos se corrigieron en el mismo commit y se validan con la misma ejecución de tests de Opportunities, ya que un test de creación de oportunidad ejercita simultáneamente los selectores del formulario y la selección de moneda.
 
 
 ## 5. Resumen de Correcciones
@@ -426,3 +446,4 @@ Se recomienda ejecutar la suite de pruebas unitarias para descartar regresiones:
 pnpm vitest run
 
 Los cambios se limitan a rutas de revalidatePath, corrección de schema Zod, ajuste de selectores en page objects y corrección del helper randomCurrency.
+
