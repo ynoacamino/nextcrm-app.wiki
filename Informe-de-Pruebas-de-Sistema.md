@@ -50,6 +50,8 @@
 
 ### 1.1 Propósito del documento
 
+Nota aclaratoria sobre el código base: Las pruebas de sistema documentadas en este informe se ejecutan sobre una versión modificada del sistema que incorpora soluciones a fallos identificados en el código base original. El detalle técnico de estas correcciones y su impacto en la automatización se detalla en el [Informe de Bugs Críticos Corregidos](Informe-de-Bugs-Cr%C3%ADticos-Corregidos.md).
+
 NextCRM es un sistema de gestión de relaciones con el cliente (CRM) desarrollado sobre Next.js 16, React 19, TypeScript, Prisma ORM 7 y PostgreSQL 17. El sistema permite gestionar cuentas, contactos, leads, oportunidades comerciales, contratos, productos, targets, target lists, tareas y actividades de seguimiento, con autenticación basada en Better Auth y motor de auditoría integrado.
 
 El presente informe documenta los resultados de las pruebas de sistema (E2E) ejecutadas sobre los módulos principales del CRM. Estas pruebas validan el comportamiento completo del sistema desde la perspectiva del usuario, ejecutando flujos de principio a fin en Chromium y Firefox contra la aplicación desplegada.
