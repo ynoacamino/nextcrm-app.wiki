@@ -5,7 +5,7 @@
 > Corrida de referencia (CI): [Unit Tests · run 27352067319](https://github.com/ynoacamino/nextcrm-app/actions/runs/27352067319) — ✅ *success* · rama `dev` · commit `8ffc1b0` (merge PR #56)  
 > Diseño de casos: [Diseño casos de pruebas unitarias](https://github.com/ynoacamino/nextcrm-app/wiki/Dise%C3%B1o-casos-de--pruebas-unitarias)
 
-**Resumen global:** 495 casos ejecutados · **495 exitosos** · 0 no exitosos · 0 omitidos · 15 módulos · 76 archivos de prueba.
+**Resumen global:** 520 casos ejecutados · **507 exitosos** · **13 no exitosos** · 0 omitidos · 15 módulos · 78 archivos de prueba.
 
 ## 1. Introducción
 
@@ -90,40 +90,41 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 | LEA-012 | createLead | sends inngest event on success | Unitario | ✅ | Conforme | — |
 | LEA-013 | createLead | revalidates leads path on success | Unitario | ✅ | Conforme | — |
 | LEA-014 | createLead | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| LEA-015 | deleteLead | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| LEA-016 | deleteLead | returns error when leadId is missing | Unitario | ✅ | Conforme | — |
-| LEA-017 | deleteLead | soft deletes lead by setting deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
-| LEA-018 | deleteLead | writes audit log with action 'deleted' | Unitario | ✅ | Conforme | — |
-| LEA-019 | deleteLead | revalidates leads path on success | Unitario | ✅ | Conforme | — |
-| LEA-020 | deleteLead | returns { success: true } on success | Unitario | ✅ | Conforme | — |
-| LEA-021 | deleteLead | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| LEA-022 | getLead scope | unauthenticated returns null and does not query lead | Unitario | ✅ | Conforme | — |
-| LEA-023 | getLead scope | user out-of-scope returns null (assert miss) | Unitario | ✅ | Conforme | — |
-| LEA-024 | getLead scope | owner returns lead detail | Unitario | ✅ | Conforme | — |
-| LEA-025 | getLead scope | manager returns lead detail (no OR in assert where) | Unitario | ✅ | Conforme | — |
-| LEA-026 | getLeads scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
-| LEA-027 | getLeads scope | user role: where includes deletedAt:null and OR with assigned/created/linked-account | Unitario | ✅ | Conforme | — |
-| LEA-028 | getLeads scope | user role: returns lead rows from findMany | Unitario | ✅ | Conforme | — |
-| LEA-029 | getLeads scope | manager: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
-| LEA-030 | restoreLead | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| LEA-031 | restoreLead | non-admin returns Forbidden error | Unitario | ✅ | Conforme | — |
-| LEA-032 | restoreLead | manager returns Forbidden error | Unitario | ✅ | Conforme | — |
-| LEA-033 | restoreLead | returns error when leadId is missing | Unitario | ✅ | Conforme | — |
-| LEA-034 | restoreLead | restores lead by clearing deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
-| LEA-035 | restoreLead | writes audit log with action 'restored' | Unitario | ✅ | Conforme | — |
-| LEA-036 | restoreLead | revalidates leads and audit-log paths on success | Unitario | ✅ | Conforme | — |
-| LEA-037 | restoreLead | returns { success: true } on success | Unitario | ✅ | Conforme | — |
-| LEA-038 | restoreLead | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| LEA-039 | updateLead | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| LEA-040 | updateLead | returns error when id is missing | Unitario | ✅ | Conforme | — |
-| LEA-041 | updateLead | fetches before state via findUnique with deletedAt:null | Unitario | ✅ | Conforme | — |
-| LEA-042 | updateLead | updates lead with correct fields | Unitario | ✅ | Conforme | — |
-| LEA-043 | updateLead | sets assigned_to to userId when assigned_to not provided | Unitario | ✅ | Conforme | — |
-| LEA-044 | updateLead | calls diffObjects with before and after state | Unitario | ✅ | Conforme | — |
-| LEA-045 | updateLead | writes audit log with changes on success | Unitario | ✅ | Conforme | — |
-| LEA-046 | updateLead | sends inngest event on success | Unitario | ✅ | Conforme | — |
-| LEA-047 | updateLead | revalidates leads path on success | Unitario | ✅ | Conforme | — |
-| LEA-048 | updateLead | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| LEA-015 | createLead | rejects creation with last_name of 1 character if invalid | Unitario | ❌ | La acción crea el lead sin validar longitud mínima de lastName | BG-013 |
+| LEA-016 | deleteLead | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| LEA-017 | deleteLead | returns error when leadId is missing | Unitario | ✅ | Conforme | — |
+| LEA-018 | deleteLead | soft deletes lead by setting deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
+| LEA-019 | deleteLead | writes audit log with action 'deleted' | Unitario | ✅ | Conforme | — |
+| LEA-020 | deleteLead | revalidates leads path on success | Unitario | ✅ | Conforme | — |
+| LEA-021 | deleteLead | returns { success: true } on success | Unitario | ✅ | Conforme | — |
+| LEA-022 | deleteLead | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| LEA-023 | getLead scope | unauthenticated returns null and does not query lead | Unitario | ✅ | Conforme | — |
+| LEA-024 | getLead scope | user out-of-scope returns null (assert miss) | Unitario | ✅ | Conforme | — |
+| LEA-025 | getLead scope | owner returns lead detail | Unitario | ✅ | Conforme | — |
+| LEA-026 | getLead scope | manager returns lead detail (no OR in assert where) | Unitario | ✅ | Conforme | — |
+| LEA-027 | getLeads scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
+| LEA-028 | getLeads scope | user role: where includes deletedAt:null and OR with assigned/created/linked-account | Unitario | ✅ | Conforme | — |
+| LEA-029 | getLeads scope | user role: returns lead rows from findMany | Unitario | ✅ | Conforme | — |
+| LEA-030 | getLeads scope | manager: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
+| LEA-031 | restoreLead | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| LEA-032 | restoreLead | non-admin returns Forbidden error | Unitario | ✅ | Conforme | — |
+| LEA-033 | restoreLead | manager returns Forbidden error | Unitario | ✅ | Conforme | — |
+| LEA-034 | restoreLead | returns error when leadId is missing | Unitario | ✅ | Conforme | — |
+| LEA-035 | restoreLead | restores lead by clearing deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
+| LEA-036 | restoreLead | writes audit log with action 'restored' | Unitario | ✅ | Conforme | — |
+| LEA-037 | restoreLead | revalidates leads and audit-log paths on success | Unitario | ✅ | Conforme | — |
+| LEA-038 | restoreLead | returns { success: true } on success | Unitario | ✅ | Conforme | — |
+| LEA-039 | restoreLead | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| LEA-040 | updateLead | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| LEA-041 | updateLead | returns error when id is missing | Unitario | ✅ | Conforme | — |
+| LEA-042 | updateLead | fetches before state via findUnique with deletedAt:null | Unitario | ✅ | Conforme | — |
+| LEA-043 | updateLead | updates lead with correct fields | Unitario | ✅ | Conforme | — |
+| LEA-044 | updateLead | sets assigned_to to userId when assigned_to not provided | Unitario | ✅ | Conforme | — |
+| LEA-045 | updateLead | calls diffObjects with before and after state | Unitario | ✅ | Conforme | — |
+| LEA-046 | updateLead | writes audit log with changes on success | Unitario | ✅ | Conforme | — |
+| LEA-047 | updateLead | sends inngest event on success | Unitario | ✅ | Conforme | — |
+| LEA-048 | updateLead | revalidates leads path on success | Unitario | ✅ | Conforme | — |
+| LEA-049 | updateLead | returns error on prisma failure | Unitario | ✅ | Conforme | — |
 
 <details><summary>Evidencia Vitest</summary>
 
@@ -144,6 +145,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
   ✓ sends inngest event on success 0ms
   ✓ revalidates leads path on success 0ms
   ✓ returns error on prisma failure 10ms
+  × rejects creation with last_name of 1 character if invalid 9ms
 # leads/delete.test.ts
   ✓ unauthenticated returns Unauthorized error 5ms
   ✓ returns error when leadId is missing 1ms
@@ -188,7 +190,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 
 | Total de casos | Ejecutados | Exitosos | No exitosos | Omitidos |
 |---|---|---|---|---|
-| 48 | 48 | 48 | 0 | 0 |
+| 49 | 49 | 48 | 1 | 0 |
 
 ### 3.2. Accounts (Cuentas)
 
@@ -217,61 +219,65 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 | ACC-021 | createAccount | sends inngest event on success | Unitario | ✅ | Conforme | — |
 | ACC-022 | createAccount | revalidates accounts path on success | Unitario | ✅ | Conforme | — |
 | ACC-023 | createAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| ACC-024 | deleteAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| ACC-025 | deleteAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
-| ACC-026 | deleteAccount | soft deletes account with correct data | Unitario | ✅ | Conforme | — |
-| ACC-027 | deleteAccount | writes audit log on success | Unitario | ✅ | Conforme | — |
-| ACC-028 | deleteAccount | revalidates accounts path on success | Unitario | ✅ | Conforme | — |
-| ACC-029 | deleteAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| ACC-030 | getAccountById | AuthenticationError returns null | Unitario | ✅ | Conforme | — |
-| ACC-031 | getAccountById | AuthorizationError returns null | Unitario | ✅ | Conforme | — |
-| ACC-032 | getAccountById | non-auth error from requireAuthenticated is thrown | Unitario | ✅ | Conforme | — |
-| ACC-033 | getAccountById | non-authz error from assertCanReadAccount is thrown | Unitario | ✅ | Conforme | — |
-| ACC-034 | getAccountById | finds account by id with deletedAt null | Unitario | ✅ | Conforme | — |
-| ACC-035 | getAccountById | returns null when account not found | Unitario | ✅ | Conforme | — |
-| ACC-036 | getAccounts (subdirectory) | AuthenticationError returns Unauthorized | Unitario | ✅ | Conforme | — |
-| ACC-037 | getAccounts (subdirectory) | uses accountReadScopeWhere in where clause | Unitario | ✅ | Conforme | — |
-| ACC-038 | getAccounts (subdirectory) | returns accounts on success | Unitario | ✅ | Conforme | — |
-| ACC-039 | getAccounts (subdirectory) | returns error on unexpected failure | Unitario | ✅ | Conforme | — |
-| ACC-040 | getAccounts (rich-shape, page-level) | user role: where merges deletedAt:null + creator/assigned/watcher OR | Unitario | ✅ | Conforme | — |
-| ACC-041 | getAccounts (rich-shape, page-level) | manager role: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
-| ACC-042 | getAccounts (rich-shape, page-level) | admin role: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
-| ACC-043 | getAccounts (rich-shape, page-level) | preserves the rich include shape used by AccountsView (assigned_to_user, contacts, watchers) | Unitario | ✅ | Conforme | — |
-| ACC-044 | restoreAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| ACC-045 | restoreAccount | non-admin returns Forbidden error | Unitario | ✅ | Conforme | — |
-| ACC-046 | restoreAccount | manager also returns Forbidden error | Unitario | ✅ | Conforme | — |
-| ACC-047 | restoreAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
-| ACC-048 | restoreAccount | admin restores account correctly | Unitario | ✅ | Conforme | — |
-| ACC-049 | restoreAccount | writes audit log on success | Unitario | ✅ | Conforme | — |
-| ACC-050 | restoreAccount | revalidates accounts and audit-log paths | Unitario | ✅ | Conforme | — |
-| ACC-051 | restoreAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| ACC-052 | searchAccounts | AuthenticationError returns empty result | Unitario | ✅ | Conforme | — |
-| ACC-053 | searchAccounts | uses accountReadScopeWhere in where clause | Unitario | ✅ | Conforme | — |
-| ACC-054 | searchAccounts | applies search filter when search is provided | Unitario | ✅ | Conforme | — |
-| ACC-055 | searchAccounts | does not apply search filter when search is empty | Unitario | ✅ | Conforme | — |
-| ACC-056 | searchAccounts | uses default pagination (skip=0, take=50) | Unitario | ✅ | Conforme | — |
-| ACC-057 | searchAccounts | caps take at PAGE_SIZE_MAX (100) | Unitario | ✅ | Conforme | — |
-| ACC-058 | searchAccounts | returns accounts, total and hasMore | Unitario | ✅ | Conforme | — |
-| ACC-059 | searchAccounts | hasMore is true when there are more results | Unitario | ✅ | Conforme | — |
-| ACC-060 | searchAccounts | hasMore is false when no more results | Unitario | ✅ | Conforme | — |
-| ACC-061 | searchAccounts | returns error on unexpected failure | Unitario | ✅ | Conforme | — |
-| ACC-062 | unwatchAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| ACC-063 | unwatchAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
-| ACC-064 | unwatchAccount | removes watcher using junctionTableHelpers | Unitario | ✅ | Conforme | — |
-| ACC-065 | unwatchAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| ACC-066 | updateAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| ACC-067 | updateAccount | missing id returns error | Unitario | ✅ | Conforme | — |
-| ACC-068 | updateAccount | updates account with correct data | Unitario | ✅ | Conforme | — |
-| ACC-069 | updateAccount | finds before state for diff tracking | Unitario | ✅ | Conforme | — |
-| ACC-070 | updateAccount | writes audit log with changes on success | Unitario | ✅ | Conforme | — |
-| ACC-071 | updateAccount | handles null before state gracefully | Unitario | ✅ | Conforme | — |
-| ACC-072 | updateAccount | sends inngest event on success | Unitario | ✅ | Conforme | — |
-| ACC-073 | updateAccount | revalidates accounts path on success | Unitario | ✅ | Conforme | — |
-| ACC-074 | updateAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| ACC-075 | watchAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| ACC-076 | watchAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
-| ACC-077 | watchAccount | adds watcher using junctionTableHelpers | Unitario | ✅ | Conforme | — |
-| ACC-078 | watchAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| ACC-024 | createAccount | rejects creation with invalid email format | Unitario | ❌ | La acción crea la cuenta sin validar formato de email | BG-001 |
+| ACC-025 | createAccount | rejects creation with invalid characters in office_phone | Unitario | ❌ | La acción crea la cuenta sin validar formato de teléfono | BG-002 |
+| ACC-026 | createAccount | rejects creation when billing_city exceeds 255 caracteres | Unitario | ❌ | La acción crea la cuenta sin validar longitud de billing_city | BG-003 |
+| ACC-027 | deleteAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| ACC-028 | deleteAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
+| ACC-029 | deleteAccount | soft deletes account with correct data | Unitario | ✅ | Conforme | — |
+| ACC-030 | deleteAccount | writes audit log on success | Unitario | ✅ | Conforme | — |
+| ACC-031 | deleteAccount | revalidates accounts path on success | Unitario | ✅ | Conforme | — |
+| ACC-032 | deleteAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| ACC-033 | deleteAccount | rejects deletion with malformed UUID | Unitario | ❌ | La acción elimina sin validar formato UUID | BG-004 |
+| ACC-034 | getAccountById | AuthenticationError returns null | Unitario | ✅ | Conforme | — |
+| ACC-035 | getAccountById | AuthorizationError returns null | Unitario | ✅ | Conforme | — |
+| ACC-036 | getAccountById | non-auth error from requireAuthenticated is thrown | Unitario | ✅ | Conforme | — |
+| ACC-037 | getAccountById | non-authz error from assertCanReadAccount is thrown | Unitario | ✅ | Conforme | — |
+| ACC-038 | getAccountById | finds account by id with deletedAt null | Unitario | ✅ | Conforme | — |
+| ACC-039 | getAccountById | returns null when account not found | Unitario | ✅ | Conforme | — |
+| ACC-040 | getAccounts (subdirectory) | AuthenticationError returns Unauthorized | Unitario | ✅ | Conforme | — |
+| ACC-041 | getAccounts (subdirectory) | uses accountReadScopeWhere in where clause | Unitario | ✅ | Conforme | — |
+| ACC-042 | getAccounts (subdirectory) | returns accounts on success | Unitario | ✅ | Conforme | — |
+| ACC-043 | getAccounts (subdirectory) | returns error on unexpected failure | Unitario | ✅ | Conforme | — |
+| ACC-044 | getAccounts (rich-shape, page-level) | user role: where merges deletedAt:null + creator/assigned/watcher OR | Unitario | ✅ | Conforme | — |
+| ACC-045 | getAccounts (rich-shape, page-level) | manager role: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
+| ACC-046 | getAccounts (rich-shape, page-level) | admin role: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
+| ACC-047 | getAccounts (rich-shape, page-level) | preserves the rich include shape used by AccountsView (assigned_to_user, contacts, watchers) | Unitario | ✅ | Conforme | — |
+| ACC-048 | restoreAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| ACC-049 | restoreAccount | non-admin returns Forbidden error | Unitario | ✅ | Conforme | — |
+| ACC-050 | restoreAccount | manager also returns Forbidden error | Unitario | ✅ | Conforme | — |
+| ACC-051 | restoreAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
+| ACC-052 | restoreAccount | admin restores account correctly | Unitario | ✅ | Conforme | — |
+| ACC-053 | restoreAccount | writes audit log on success | Unitario | ✅ | Conforme | — |
+| ACC-054 | restoreAccount | revalidates accounts and audit-log paths | Unitario | ✅ | Conforme | — |
+| ACC-055 | restoreAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| ACC-056 | searchAccounts | AuthenticationError returns empty result | Unitario | ✅ | Conforme | — |
+| ACC-057 | searchAccounts | uses accountReadScopeWhere in where clause | Unitario | ✅ | Conforme | — |
+| ACC-058 | searchAccounts | applies search filter when search is provided | Unitario | ✅ | Conforme | — |
+| ACC-059 | searchAccounts | does not apply search filter when search is empty | Unitario | ✅ | Conforme | — |
+| ACC-060 | searchAccounts | uses default pagination (skip=0, take=50) | Unitario | ✅ | Conforme | — |
+| ACC-061 | searchAccounts | caps take at PAGE_SIZE_MAX (100) | Unitario | ✅ | Conforme | — |
+| ACC-062 | searchAccounts | returns accounts, total and hasMore | Unitario | ✅ | Conforme | — |
+| ACC-063 | searchAccounts | hasMore is true when there are more results | Unitario | ✅ | Conforme | — |
+| ACC-064 | searchAccounts | hasMore is false when no more results | Unitario | ✅ | Conforme | — |
+| ACC-065 | searchAccounts | returns error on unexpected failure | Unitario | ✅ | Conforme | — |
+| ACC-066 | unwatchAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| ACC-067 | unwatchAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
+| ACC-068 | unwatchAccount | removes watcher using junctionTableHelpers | Unitario | ✅ | Conforme | — |
+| ACC-069 | unwatchAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| ACC-070 | updateAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| ACC-071 | updateAccount | missing id returns error | Unitario | ✅ | Conforme | — |
+| ACC-072 | updateAccount | updates account with correct data | Unitario | ✅ | Conforme | — |
+| ACC-073 | updateAccount | finds before state for diff tracking | Unitario | ✅ | Conforme | — |
+| ACC-074 | updateAccount | writes audit log with changes on success | Unitario | ✅ | Conforme | — |
+| ACC-075 | updateAccount | handles null before state gracefully | Unitario | ✅ | Conforme | — |
+| ACC-076 | updateAccount | sends inngest event on success | Unitario | ✅ | Conforme | — |
+| ACC-077 | updateAccount | revalidates accounts path on success | Unitario | ✅ | Conforme | — |
+| ACC-078 | updateAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| ACC-079 | watchAccount | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| ACC-080 | watchAccount | missing accountId returns error | Unitario | ✅ | Conforme | — |
+| ACC-081 | watchAccount | adds watcher using junctionTableHelpers | Unitario | ✅ | Conforme | — |
+| ACC-082 | watchAccount | returns error on prisma failure | Unitario | ✅ | Conforme | — |
 
 <details><summary>Evidencia Vitest</summary>
 
@@ -301,6 +307,9 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
   ✓ sends inngest event on success 1ms
   ✓ revalidates accounts path on success 0ms
   ✓ returns error on prisma failure 7ms
+  × rejects creation with invalid email format 7ms
+  × rejects creation with invalid characters in office_phone 3ms
+  × rejects creation when billing_city exceeds 255 characters 3ms
 # accounts/delete.test.ts
   ✓ unauthenticated returns Unauthorized error 6ms
   ✓ missing accountId returns error 1ms
@@ -308,6 +317,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
   ✓ writes audit log on success 1ms
   ✓ revalidates accounts path on success 1ms
   ✓ returns error on prisma failure 5ms
+  × rejects deletion with malformed UUID 10ms
 # accounts/get-by-id.test.ts
   ✓ AuthenticationError returns null 4ms
   ✓ AuthorizationError returns null 0ms
@@ -370,7 +380,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 
 | Total de casos | Ejecutados | Exitosos | No exitosos | Omitidos |
 |---|---|---|---|---|
-| 78 | 78 | 78 | 0 | 0 |
+| 82 | 82 | 78 | 4 | 0 |
 
 ### 3.3. Contacts (Contactos)
 
@@ -395,7 +405,8 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 | CON-017 | createContact | sends inngest event on success | Unitario | ✅ | Conforme | — |
 | CON-018 | createContact | revalidates contacts path on success | Unitario | ✅ | Conforme | — |
 | CON-019 | createContact | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| CON-020 | deleteContact | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| CON-020 | createContact | rejects creation with inconsistent birthday dates (e.g. Feb 31) | Unitario | ❌ | La acción crea el contacto sin validar consistencia de fecha | BG-005 |
+| CON-021 | deleteContact | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
 | CON-021 | deleteContact | returns error when contactId is missing | Unitario | ✅ | Conforme | — |
 | CON-022 | deleteContact | soft deletes contact by setting deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
 | CON-023 | deleteContact | writes audit log with action 'deleted' | Unitario | ✅ | Conforme | — |
@@ -458,6 +469,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
   ✓ sends inngest event on success 1ms
   ✓ revalidates contacts path on success 0ms
   ✓ returns error on prisma failure 13ms
+  × rejects creation with inconsistent birthday dates (e.g. Feb 31) 9ms
 # contacts/delete.test.ts
   ✓ unauthenticated returns Unauthorized error 6ms
   ✓ returns error when contactId is missing 0ms
@@ -505,7 +517,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 
 | Total de casos | Ejecutados | Exitosos | No exitosos | Omitidos |
 |---|---|---|---|---|
-| 56 | 56 | 56 | 0 | 0 |
+| 57 | 57 | 56 | 1 | 0 |
 
 ### 3.4. Opportunities (Oportunidades)
 
@@ -522,62 +534,67 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 | OPP-009 | createOpportunity | sends inngest event on success | Unitario | ✅ | Conforme | — |
 | OPP-010 | createOpportunity | revalidates opportunities path on success | Unitario | ✅ | Conforme | — |
 | OPP-011 | createOpportunity | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| OPP-012 | deleteOpportunity | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| OPP-013 | deleteOpportunity | returns error when opportunityId is missing | Unitario | ✅ | Conforme | — |
-| OPP-014 | deleteOpportunity | soft deletes opportunity by setting deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
-| OPP-015 | deleteOpportunity | writes audit log with action 'deleted' | Unitario | ✅ | Conforme | — |
-| OPP-016 | deleteOpportunity | revalidates opportunities path on success | Unitario | ✅ | Conforme | — |
-| OPP-017 | deleteOpportunity | returns { success: true } on success | Unitario | ✅ | Conforme | — |
-| OPP-018 | deleteOpportunity | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| OPP-019 | getOpportunity scope | unauthenticated returns null and does not query | Unitario | ✅ | Conforme | — |
-| OPP-020 | getOpportunity scope | user out-of-scope returns null (assert miss) | Unitario | ✅ | Conforme | — |
-| OPP-021 | getOpportunity scope | owner returns opportunity detail | Unitario | ✅ | Conforme | — |
-| OPP-022 | getOpportunity scope | manager returns detail (assert where has no OR) | Unitario | ✅ | Conforme | — |
-| OPP-023 | getOpportunities scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
-| OPP-024 | getOpportunities scope | user role: where includes deletedAt:null and OR with assigned/created/account | Unitario | ✅ | Conforme | — |
-| OPP-025 | getOpportunities scope | user role: returns rows from findMany | Unitario | ✅ | Conforme | — |
-| OPP-026 | getOpportunities scope | manager: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
-| OPP-027 | restoreOpportunity | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| OPP-028 | restoreOpportunity | non-admin returns Forbidden error | Unitario | ✅ | Conforme | — |
-| OPP-029 | restoreOpportunity | manager returns Forbidden error | Unitario | ✅ | Conforme | — |
-| OPP-030 | restoreOpportunity | returns error when opportunityId is missing | Unitario | ✅ | Conforme | — |
-| OPP-031 | restoreOpportunity | restores opportunity by clearing deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
-| OPP-032 | restoreOpportunity | writes audit log with action 'restored' | Unitario | ✅ | Conforme | — |
-| OPP-033 | restoreOpportunity | revalidates opportunities and audit-log paths on success | Unitario | ✅ | Conforme | — |
-| OPP-034 | restoreOpportunity | returns { success: true } on success | Unitario | ✅ | Conforme | — |
-| OPP-035 | restoreOpportunity | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| OPP-036 | getExpectedRevenue | returns 0 when no active opportunities | Unitario | ✅ | Conforme | — |
-| OPP-037 | getExpectedRevenue | sums budgets in display currency | Unitario | ✅ | Conforme | — |
-| OPP-038 | getExpectedRevenue | converts currencies correctly | Unitario | ✅ | Conforme | — |
-| OPP-039 | getExpectedRevenue | handles null budget as 0 | Unitario | ✅ | Conforme | — |
-| OPP-040 | getExpectedRevenue | uses display currency when opportunity currency is null | Unitario | ✅ | Conforme | — |
-| OPP-041 | updateOpportunity | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
-| OPP-042 | updateOpportunity | returns error when id is missing | Unitario | ✅ | Conforme | — |
-| OPP-043 | updateOpportunity | fetches before state via findUnique with deletedAt:null | Unitario | ✅ | Conforme | — |
-| OPP-044 | updateOpportunity | updates opportunity with correct fields | Unitario | ✅ | Conforme | — |
-| OPP-045 | updateOpportunity | parses budget and expected_revenue as floats | Unitario | ✅ | Conforme | — |
-| OPP-046 | updateOpportunity | sets status to ACTIVE | Unitario | ✅ | Conforme | — |
-| OPP-047 | updateOpportunity | calls diffObjects with serialized before and after | Unitario | ✅ | Conforme | — |
-| OPP-048 | updateOpportunity | writes audit log with changes on success | Unitario | ✅ | Conforme | — |
-| OPP-049 | updateOpportunity | sends inngest event on success | Unitario | ✅ | Conforme | — |
-| OPP-050 | updateOpportunity | revalidates opportunities path on success | Unitario | ✅ | Conforme | — |
-| OPP-051 | updateOpportunity | returns error on prisma failure | Unitario | ✅ | Conforme | — |
-| OPP-052 | getUserOpportunities scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
-| OPP-053 | getUserOpportunities scope | user querying own id: queries with assigned_to:userId | Unitario | ✅ | Conforme | — |
-| OPP-054 | getUserOpportunities scope | user querying someone else: returns [] without query | Unitario | ✅ | Conforme | — |
-| OPP-055 | getUserOpportunities scope | manager querying any user: queries with assigned_to:userId | Unitario | ✅ | Conforme | — |
-| OPP-056 | getOpportunitiesFullByAccountId scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
-| OPP-057 | getOpportunitiesFullByAccountId scope | returns [] when assertCanReadAccount misses (out-of-scope user) | Unitario | ✅ | Conforme | — |
-| OPP-058 | getOpportunitiesFullByAccountId scope | user with account access: scopes opportunities by account + opportunityReadScopeWhere | Unitario | ✅ | Conforme | — |
-| OPP-059 | getOpportunitiesFullByAccountId scope | manager: where = { account, deletedAt:null } (no OR) | Unitario | ✅ | Conforme | — |
-| OPP-060 | getOpportunitiesFullByContactId scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
-| OPP-061 | getOpportunitiesFullByContactId scope | returns [] when assertCanReadContact misses (out-of-scope user) | Unitario | ✅ | Conforme | — |
-| OPP-062 | getOpportunitiesFullByContactId scope | user with contact access: scopes opportunities by contacts-junction + opportunityReadScopeWhere | Unitario | ✅ | Conforme | — |
-| OPP-063 | getOpportunitiesFullByContactId scope | manager: where keeps junction filter and deletedAt:null (no OR) | Unitario | ✅ | Conforme | — |
-| OPP-064 | getOpportunitiesFull scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
-| OPP-065 | getOpportunitiesFull scope | user role: where includes deletedAt:null and OR scope | Unitario | ✅ | Conforme | — |
-| OPP-066 | getOpportunitiesFull scope | user role: returns rows | Unitario | ✅ | Conforme | — |
-| OPP-067 | getOpportunitiesFull scope | manager: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
+| OPP-012 | createOpportunity | rejects creation with non-numeric budget (NaN Injection) | Unitario | ❌ | La acción crea la oportunidad con budget NaN | BG-006 |
+| OPP-013 | createOpportunity | rejects creation with negative budget | Unitario | ❌ | La acción crea la oportunidad con budget negativo | BG-007 |
+| OPP-014 | createOpportunity | rejects creation with negative expected_revenue | Unitario | ❌ | La acción crea la oportunidad con expected_revenue negativo | BG-008 |
+| OPP-015 | createOpportunity | rejects creation with invalid sales_stage value | Unitario | ❌ | La acción crea la oportunidad con sales_stage inválido | BG-009 |
+| OPP-016 | createOpportunity | rejects creation with close_date in the far past | Unitario | ❌ | La acción crea la oportunidad con close_date en el pasado lejano | BG-010 |
+| OPP-017 | deleteOpportunity | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| OPP-018 | deleteOpportunity | returns error when opportunityId is missing | Unitario | ✅ | Conforme | — |
+| OPP-019 | deleteOpportunity | soft deletes opportunity by setting deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
+| OPP-020 | deleteOpportunity | writes audit log with action 'deleted' | Unitario | ✅ | Conforme | — |
+| OPP-021 | deleteOpportunity | revalidates opportunities path on success | Unitario | ✅ | Conforme | — |
+| OPP-022 | deleteOpportunity | returns { success: true } on success | Unitario | ✅ | Conforme | — |
+| OPP-023 | deleteOpportunity | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| OPP-024 | getOpportunity scope | unauthenticated returns null and does not query | Unitario | ✅ | Conforme | — |
+| OPP-025 | getOpportunity scope | user out-of-scope returns null (assert miss) | Unitario | ✅ | Conforme | — |
+| OPP-026 | getOpportunity scope | owner returns opportunity detail | Unitario | ✅ | Conforme | — |
+| OPP-027 | getOpportunity scope | manager returns detail (assert where has no OR) | Unitario | ✅ | Conforme | — |
+| OPP-028 | getOpportunities scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
+| OPP-029 | getOpportunities scope | user role: where includes deletedAt:null and OR with assigned/created/account | Unitario | ✅ | Conforme | — |
+| OPP-030 | getOpportunities scope | user role: returns rows from findMany | Unitario | ✅ | Conforme | — |
+| OPP-031 | getOpportunities scope | manager: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
+| OPP-032 | restoreOpportunity | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| OPP-033 | restoreOpportunity | non-admin returns Forbidden error | Unitario | ✅ | Conforme | — |
+| OPP-034 | restoreOpportunity | manager returns Forbidden error | Unitario | ✅ | Conforme | — |
+| OPP-035 | restoreOpportunity | returns error when opportunityId is missing | Unitario | ✅ | Conforme | — |
+| OPP-036 | restoreOpportunity | restores opportunity by clearing deletedAt and deletedBy | Unitario | ✅ | Conforme | — |
+| OPP-037 | restoreOpportunity | writes audit log with action 'restored' | Unitario | ✅ | Conforme | — |
+| OPP-038 | restoreOpportunity | revalidates opportunities and audit-log paths on success | Unitario | ✅ | Conforme | — |
+| OPP-039 | restoreOpportunity | returns { success: true } on success | Unitario | ✅ | Conforme | — |
+| OPP-040 | restoreOpportunity | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| OPP-041 | getExpectedRevenue | returns 0 when no active opportunities | Unitario | ✅ | Conforme | — |
+| OPP-042 | getExpectedRevenue | sums budgets in display currency | Unitario | ✅ | Conforme | — |
+| OPP-043 | getExpectedRevenue | converts currencies correctly | Unitario | ✅ | Conforme | — |
+| OPP-044 | getExpectedRevenue | handles null budget as 0 | Unitario | ✅ | Conforme | — |
+| OPP-045 | getExpectedRevenue | uses display currency when opportunity currency is null | Unitario | ✅ | Conforme | — |
+| OPP-046 | updateOpportunity | unauthenticated returns Unauthorized error | Unitario | ✅ | Conforme | — |
+| OPP-047 | updateOpportunity | returns error when id is missing | Unitario | ✅ | Conforme | — |
+| OPP-048 | updateOpportunity | fetches before state via findUnique with deletedAt:null | Unitario | ✅ | Conforme | — |
+| OPP-049 | updateOpportunity | updates opportunity with correct fields | Unitario | ✅ | Conforme | — |
+| OPP-050 | updateOpportunity | parses budget and expected_revenue as floats | Unitario | ✅ | Conforme | — |
+| OPP-051 | updateOpportunity | sets status to ACTIVE | Unitario | ✅ | Conforme | — |
+| OPP-052 | updateOpportunity | calls diffObjects with serialized before and after | Unitario | ✅ | Conforme | — |
+| OPP-053 | updateOpportunity | writes audit log with changes on success | Unitario | ✅ | Conforme | — |
+| OPP-054 | updateOpportunity | sends inngest event on success | Unitario | ✅ | Conforme | — |
+| OPP-055 | updateOpportunity | revalidates opportunities path on success | Unitario | ✅ | Conforme | — |
+| OPP-056 | updateOpportunity | returns error on prisma failure | Unitario | ✅ | Conforme | — |
+| OPP-057 | getUserOpportunities scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
+| OPP-058 | getUserOpportunities scope | user querying own id: queries with assigned_to:userId | Unitario | ✅ | Conforme | — |
+| OPP-059 | getUserOpportunities scope | user querying someone else: returns [] without query | Unitario | ✅ | Conforme | — |
+| OPP-060 | getUserOpportunities scope | manager querying any user: queries with assigned_to:userId | Unitario | ✅ | Conforme | — |
+| OPP-061 | getOpportunitiesFullByAccountId scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
+| OPP-062 | getOpportunitiesFullByAccountId scope | returns [] when assertCanReadAccount misses (out-of-scope user) | Unitario | ✅ | Conforme | — |
+| OPP-063 | getOpportunitiesFullByAccountId scope | user with account access: scopes opportunities by account + opportunityReadScopeWhere | Unitario | ✅ | Conforme | — |
+| OPP-064 | getOpportunitiesFullByAccountId scope | manager: where = { account, deletedAt:null } (no OR) | Unitario | ✅ | Conforme | — |
+| OPP-065 | getOpportunitiesFullByContactId scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
+| OPP-066 | getOpportunitiesFullByContactId scope | returns [] when assertCanReadContact misses (out-of-scope user) | Unitario | ✅ | Conforme | — |
+| OPP-067 | getOpportunitiesFullByContactId scope | user with contact access: scopes opportunities by contacts-junction + opportunityReadScopeWhere | Unitario | ✅ | Conforme | — |
+| OPP-068 | getOpportunitiesFullByContactId scope | manager: where keeps junction filter and deletedAt:null (no OR) | Unitario | ✅ | Conforme | — |
+| OPP-069 | getOpportunitiesFull scope | unauthenticated returns [] and does not query | Unitario | ✅ | Conforme | — |
+| OPP-070 | getOpportunitiesFull scope | user role: where includes deletedAt:null and OR scope | Unitario | ✅ | Conforme | — |
+| OPP-071 | getOpportunitiesFull scope | user role: returns rows | Unitario | ✅ | Conforme | — |
+| OPP-072 | getOpportunitiesFull scope | manager: where = { deletedAt: null } (no OR) | Unitario | ✅ | Conforme | — |
 
 <details><summary>Evidencia Vitest</summary>
 
@@ -594,6 +611,11 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
   ✓ sends inngest event on success 1ms
   ✓ revalidates opportunities path on success 0ms
   ✓ returns error on prisma failure 4ms
+  × rejects creation with non-numeric budget (NaN Injection) 8ms
+  × rejects creation with negative budget 3ms
+  × rejects creation with negative expected_revenue 3ms
+  × rejects creation with invalid sales_stage value 8ms
+  × rejects creation with close_date in the far past 3ms
 # opportunities/delete.test.ts
   ✓ unauthenticated returns Unauthorized error 7ms
   ✓ returns error when opportunityId is missing 0ms
@@ -665,7 +687,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 
 | Total de casos | Ejecutados | Exitosos | No exitosos | Omitidos |
 |---|---|---|---|---|
-| 67 | 67 | 67 | 0 | 0 |
+| 72 | 72 | 67 | 5 | 0 |
 
 ### 3.5. Contracts (Contratos)
 
@@ -1241,7 +1263,9 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 | TGT-017 | importTargets | throws error when no file | Unitario | ✅ | Conforme | — |
 | TGT-018 | importTargets | imports valid targets | Unitario | ✅ | Conforme | — |
 | TGT-019 | importTargets | reports missing last_name and company | Unitario | ✅ | Conforme | — |
-| TGT-020 | suggestMapping | unauthenticated returns error | Unitario | ✅ | Conforme | — |
+| TGT-020 | importTargets | rejects import with unsupported file format (.xlsx) | Unitario | ❌ | La importación resuelve en vez de rechazar formato no soportado | BG-011 |
+| TGT-021 | importTargets | rejects import with empty mapping | Unitario | ❌ | La importación resuelve sin errores con mapping vacío | BG-012 |
+| TGT-022 | suggestMapping | unauthenticated returns error | Unitario | ✅ | Conforme | — |
 | TGT-021 | suggestMapping | invalid headers returns error | Unitario | ✅ | Conforme | — |
 | TGT-022 | suggestMapping | returns fuzzy mapping for known headers | Unitario | ✅ | Conforme | — |
 | TGT-023 | suggestMapping | returns null for unknown headers | Unitario | ✅ | Conforme | — |
@@ -1269,6 +1293,9 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
   ✓ throws error when no file 2ms
   ✓ imports valid targets 4ms
   ✓ reports missing last_name and company 1ms
+  × rejects import with unsupported file format (.xlsx) 105ms
+  × rejects import with empty mapping 15ms
+  ✓ skips importing rows where both name and company are empty 3ms
   ✓ unauthenticated returns error 1ms
   ✓ invalid headers returns error 0ms
   ✓ returns fuzzy mapping for known headers 1ms
@@ -1278,7 +1305,7 @@ Cada módulo presenta: tabla de casos (un caso por *test* ejecutado), evidencia 
 
 | Total de casos | Ejecutados | Exitosos | No exitosos | Omitidos |
 |---|---|---|---|---|
-| 23 | 23 | 23 | 0 | 0 |
+| 25 | 25 | 23 | 2 | 0 |
 
 ### 3.14. Tasks (Tareas)
 
@@ -1397,11 +1424,31 @@ Todos los umbrales configurados en `vitest.config.js` se cumplen. Detalle por á
 
 ## 5. Conclusiones
 
-- Se ejecutaron **495 casos de prueba unitarios** distribuidos en 15 módulos y 76 archivos; **el 100% resultó exitoso** (495/495), sin casos fallidos ni omitidos. La corrida de CI confirma el mismo resultado (✅ *success*).
+- Se ejecutaron **520 casos de prueba unitarios** distribuidos en 15 módulos y 78 archivos; **507 resultaron exitosos** (97.5%) y **13 fallaron** (2.5%). Los casos fallidos corresponden a validaciones de entrada que la lógica de negocio no implementa (formato de email, teléfono, UUID, fechas, valores numéricos negativos, formatos de archivo).
+
+- **Resumen de defectos detectados (BG-001 a BG-013):**
+
+| ID | Módulo | Descripción del defecto |
+|---|---|---|
+| BG-001 | Accounts/create | No valida formato de email antes de crear |
+| BG-002 | Accounts/create | No valida caracteres en office_phone |
+| BG-003 | Accounts/create | No valida longitud de billing_city (max 255) |
+| BG-004 | Accounts/delete | No valida formato UUID antes de eliminar |
+| BG-005 | Contacts/create | No valida consistencia de fechas (ej. 31 de febrero) |
+| BG-006 | Opportunities/create | No valida que budget sea numérico (NaN injection) |
+| BG-007 | Opportunities/create | No valida que budget sea positivo |
+| BG-008 | Opportunities/create | No valida que expected_revenue sea positivo |
+| BG-009 | Opportunities/create | No valida valor de sales_stage contra enum |
+| BG-010 | Opportunities/create | No valida que close_date no sea en el pasado lejano |
+| BG-011 | Targets/import | No rechaza formatos de archivo no soportados (.xlsx) |
+| BG-012 | Targets/import | No valida que mapping no esté vacío |
+| BG-013 | Leads/create | No valida longitud mínima de lastName (2 caracteres) |
 
 - La cobertura sobre la lógica de negocio del CRM alcanza **89.58% de sentencias, 76.81% de ramas, 98.54% de funciones y 89.05% de líneas**, superando todos los umbrales definidos.
 
 - La estrategia de *mocking* (Prisma, autenticación, correo, Inngest, auditoría, revalidación) permite pruebas deterministas y veloces, enfocadas en la lógica de negocio: validación de sesión, control de versión optimista, *soft delete*, detección de cambios (`diffObjects`) y alcance por rol.
+
+- **Los 13 casos fallidos revelan una capa de validación de entradas ausente** en las server actions del CRM. Se recomienda implementar validación con Zod o similar antes de los calls a Prisma para prevenir datos inválidos en la base de datos.
 
 - La rama con menor cobertura corresponde a *branches* (76.8%): existen caminos condicionales (filtros por rol, validaciones secundarias) aún no ejercitados; se recomienda añadir casos para esos bordes en próximas iteraciones.
 
