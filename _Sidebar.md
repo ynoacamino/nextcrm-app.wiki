@@ -22,6 +22,19 @@
 - [[Diseño de Pruebas de Integración]]
 - [[Informe de Pruebas de Integracion]]
 
+## Pruebas de sistema
+
+- [[Informe de Bugs Críticos Corregidos]]
+- [[Plan de pruebas de sistema]]
+- [[Diseño de Pruebas de Sistema]]
+- [[Informe de Pruebas de Sistema]]
+
+## Pruebas de rendimiento
+
+- [[Plan de Pruebas de Rendimiento]]
+- [[Diseño de Casos de Prueba de Rendimiento]]
+- [[Informe de Pruebas de Rendimiento]]
+
 ## Documentación
 
 - [[Manual de usuario]]
